@@ -23,8 +23,8 @@ export function HomePage({ locale }: { locale: Locale }) {
     <PageLayout locale={locale}>
       <SEOHead meta={homeSeo(locale)} />
       <main id="main-content">
-        <section className="flex flex-col overflow-hidden lg:h-[100svh] lg:min-h-[36rem]">
-          <div className="wrap flex flex-col gap-6 pb-9 pt-28 lg:flex-row lg:items-end lg:justify-between lg:pb-8 lg:pt-28">
+        <section className="flex min-h-[100svh] flex-col overflow-hidden lg:h-[100svh] lg:min-h-[36rem]">
+          <div className="wrap flex flex-col gap-5 pb-7 pt-24 lg:flex-row lg:items-end lg:justify-between lg:pb-8 lg:pt-28">
             <div>
               <h1 className="h-hero">{c.h1}</h1>
               <p className="mt-3 max-w-xl text-lg leading-relaxed text-ink/80">{c.lead}</p>
@@ -34,49 +34,50 @@ export function HomePage({ locale }: { locale: Locale }) {
           <ToolBars locale={locale} />
         </section>
 
-        <section id="chords" className="bg-teal py-20 lg:py-16">
+        <section id="chords" className="bg-teal py-14 lg:py-16">
           <div className="wrap">
             <h2 className="h-sec">{c.finderT}</h2>
-            <p className="mb-10 mt-4 max-w-2xl text-lg">{c.finderP}</p>
+            <p className="mb-5 mt-3 max-w-2xl text-lg lg:mb-10 lg:mt-4">{c.finderP}</p>
             <ChordFinder locale={locale} />
             <Link to={chordsHubPath(locale)} className="mt-8 inline-flex min-h-[2.75rem] items-center gap-2 text-lg font-bold underline underline-offset-4">{locale === "tr" ? "Akor kütüphanesinin tamamı" : "The whole chord library"}<Icon name="arrow" /></Link>
           </div>
         </section>
 
-        <section className="bg-ink py-20 text-white lg:py-16">
+        <section className="bg-ink pb-16 pt-14 text-white lg:py-16">
           <div className="wrap">
             <h2 className="h-sec">{c.stringsT}</h2>
-            <p className="mb-10 mt-4 max-w-xl text-lg text-white/80">{c.stringsP}</p>
+            <p className="mb-6 mt-3 max-w-xl text-lg text-white/80 lg:mb-10 lg:mt-4">{c.stringsP}</p>
             <Strings locale={locale} />
           </div>
         </section>
 
-        {/* Masaüstünde paneller üst üste yapışır, her araç bir öncekinin üstüne kayar */}
+        {/* Paneller üst üste yapışır, her araç bir öncekinin üstüne kayar. Mobilde telefon
+            alttan taşar; lvh, adres çubuğu gizlenince altta boşluk kalmasın diye */}
         <div className="bg-ink">
           {c.panels.map((p) => (
-            <section key={p.key} className={`${TONE[p.key]} overflow-hidden rounded-t-[2.5rem] lg:sticky lg:top-0 lg:h-[100svh] lg:min-h-[40rem] ${p.key === "recorder" ? "!bg-[#2A2A31]" : ""}`}>
-              <div className="wrap relative grid h-full items-center gap-10 pt-16 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
+            <section key={p.key} className={`${TONE[p.key]} sticky top-0 h-[100lvh] min-h-[34rem] overflow-hidden rounded-t-[2rem] lg:h-[100svh] lg:rounded-t-[2.5rem] lg:min-h-[40rem] ${p.key === "recorder" ? "!bg-[#2A2A31]" : ""}`}>
+              <div className="wrap relative flex h-full flex-col gap-7 pt-24 lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-10 lg:pt-20">
                 <Rings className="left-1/2 top-[80%] lg:left-[76%] lg:top-[58%]" size={360} />
                 <div className="relative">
                   <h2 className="font-extrabold leading-[1] tracking-[-0.035em] text-[clamp(2.1rem,4vw,3.5rem)]">{p.title}</h2>
-                  <p className="mt-5 max-w-lg text-lg leading-relaxed sm:text-xl">{p.text}</p>
-                  <ul className="my-7 space-y-2.5 text-lg font-bold">{p.facts.map((f) => <li key={f} className="flex items-center gap-3"><span className="h-2.5 w-2.5 flex-none rounded-full bg-current" />{f}</li>)}</ul>
+                  <p className="mb-5 mt-3 max-w-lg text-[1.0625rem] leading-relaxed sm:text-xl lg:mb-0 lg:mt-5">{p.text}</p>
+                  <ul className="my-7 hidden space-y-2.5 text-lg font-bold lg:block">{p.facts.map((f) => <li key={f} className="flex items-center gap-3"><span className="h-2.5 w-2.5 flex-none rounded-full bg-current" />{f}</li>)}</ul>
                   <Link to={navPath(p.key, locale)} className={`btn !min-h-[3.375rem] text-lg ${p.key === "tuner" || p.key === "recorder" ? "bg-white text-ink" : "bg-ink text-white"}`}>{p.cta}<Icon name="arrow" /></Link>
                 </div>
-                <Phone video={p.key} label={FEATURES[p.key][locale].alt} className="mx-auto mb-12 w-[min(64vw,16.25rem)] lg:mb-0 lg:w-[min(19.375rem,36svh)]" />
+                <Phone video={p.key} label={FEATURES[p.key][locale].alt} className="mx-auto w-[min(70vw,18rem)] flex-none lg:mb-0 lg:w-[min(19.375rem,36svh)]" />
               </div>
             </section>
           ))}
         </div>
 
-        <section className="relative bg-paper py-20 lg:py-16">
+        <section className="relative bg-paper py-14 lg:py-16">
           <div className="wrap">
             <h2 className="h-sec mb-8" data-rv>{c.reelT}</h2>
             <div data-rv className="aspect-video overflow-hidden rounded-[1.5rem] bg-primary shadow-float sm:rounded-[2.5rem]"><LoopVideo name={`reel-${locale}`} label={c.reelAlt} className="h-full w-full object-cover" /></div>
           </div>
         </section>
 
-        <section className="relative bg-[#EFEAFB] py-20 lg:py-16">
+        <section className="relative bg-[#EFEAFB] py-14 lg:py-16">
           <div className="wrap">
             <h2 className="h-sec" data-rv>{c.dayT}</h2>
             <p className="mb-10 mt-4 max-w-xl text-lg text-ink/80">{c.dayP}</p>

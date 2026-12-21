@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { ChordEntry, Locale } from "../../data/chords/catalog";
 import { NOTE_SEQUENCE, SOLFEGE } from "../../data/chords/theory";
@@ -60,23 +60,30 @@ const FAMILIES: { en: string; tr: string; ids: string[] }[] = [
   { en: "Diminished", tr: "Eksik", ids: ["dim", "dim7"] },
 ];
 
-/** Akor tipleri, gerçek adlarıyla (Am, Am7, Asus4). Mobilde tuş takımı, masaüstünde ailelere göre satırlar */
+/** Mobilde ilk bakışta görünen tipler; kalanı düğmeyle açılır */
+const COMMON = ["major", "minor", "7", "m7", "maj7", "sus2", "sus4", "dim"];
+
+/** Akor tipleri, gerçek adlarıyla (Am, Am7, Asus4). Mobilde sade tuşlar, masaüstünde ailelere göre satırlar */
 export function TypeList({ chords, current, pick, locale, label }: { chords: ChordEntry[]; current: string; pick: (c: ChordEntry) => Pick; locale: Locale; label: string }) {
+  const [all, setAll] = useState(false);
   const families = FAMILIES.map((f) => ({ name: f[locale], list: f.ids.flatMap((id) => chords.find((c) => c.type.id === id) ?? []) })).filter((f) => f.list.length > 0);
-  const cols = chords.length % 4 === 0 ? "grid-cols-4" : "grid-cols-3";
+  const open = all || !COMMON.includes(current);
+  const extra = chords.some((c) => !COMMON.includes(c.type.id));
   return (
-    <div role="group" aria-label={label} className={`grid max-w-[34rem] gap-[2px] overflow-hidden rounded-xl lg:block lg:divide-y lg:divide-ink/15 lg:overflow-visible lg:rounded-none ${cols}`}>
+    <div role="group" aria-label={label} className="grid max-w-[34rem] grid-cols-4 gap-1 lg:block lg:divide-y lg:divide-ink/15">
       {families.map((f) => (
         <div key={f.name} className="contents lg:grid lg:grid-cols-[6.5rem_1fr] lg:items-baseline lg:gap-2 lg:py-1">
           <p className="hidden text-sm font-semibold text-ink/75 lg:block">{f.name}</p>
           <div className="contents lg:-ml-2 lg:flex lg:flex-wrap">
             {f.list.map((c) => {
               const on = c.type.id === current;
-              return <Choice key={c.slug} pick={pick(c)} on={on} label={`${c.name}, ${typeLabel(c.type, locale)}`} className={`grid min-h-[2.875rem] place-items-center whitespace-nowrap font-display text-[1rem] font-bold tracking-tight transition-colors focus-visible:-outline-offset-4 lg:block lg:min-h-[2.25rem] lg:rounded-lg lg:px-2 lg:text-base lg:leading-[2.25rem] lg:tracking-normal ${on ? "bg-ink text-white" : "bg-white/55 active:bg-white lg:bg-transparent lg:hover:bg-white/60"}`}>{c.name}</Choice>;
+              const hidden = !open && !COMMON.includes(c.type.id) ? "max-lg:hidden" : "";
+              return <Choice key={c.slug} pick={pick(c)} on={on} label={`${c.name}, ${typeLabel(c.type, locale)}`} className={`grid min-h-[2.875rem] place-items-center whitespace-nowrap rounded-xl font-display text-[1.0625rem] font-bold tracking-tight transition-colors lg:block lg:min-h-[2.25rem] lg:rounded-lg lg:px-2 lg:text-base lg:leading-[2.25rem] lg:tracking-normal ${hidden} ${on ? "bg-ink text-white" : "active:bg-white/60 lg:hover:bg-white/60"}`}>{c.name}</Choice>;
             })}
           </div>
         </div>
       ))}
+      {extra && !open && <button type="button" onClick={() => setAll(true)} className="col-span-4 min-h-[2.75rem] text-left font-bold underline underline-offset-4 lg:hidden">{locale === "tr" ? `Tüm tipler (${chords.length})` : `All types (${chords.length})`}</button>}
     </div>
   );
 }

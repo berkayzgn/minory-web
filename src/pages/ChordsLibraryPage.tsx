@@ -30,11 +30,11 @@ export function ChordsLibraryPage({ locale }: { locale: Locale }) {
         </section>
         <section className="wrap py-16 lg:py-16">
           <h2 className="h-sec mb-8">{c.popular}</h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">{POPULAR.map((s) => <MiniChord key={s} entry={g(s)} locale={locale} />)}</div>
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6">{POPULAR.map((s) => <MiniChord key={s} entry={g(s)} locale={locale} />)}</div>
         </section>
         <section className="bg-ink py-16 text-white lg:py-16">
           <div className="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,23.75rem)_1fr] lg:gap-16">
-            <div data-rv className="rounded-[2rem] bg-white p-8"><ChordBox instrument="guitar" voicing={voicingsFor(g("b-minor"))[0]} title="Bm" /></div>
+            <div data-rv className="mx-auto w-full max-w-[17rem] rounded-[2rem] bg-white p-6 lg:max-w-none lg:p-8"><ChordBox instrument="guitar" voicing={voicingsFor(g("b-minor"))[0]} title="Bm" /></div>
             <div>
               <h2 className="h-sec">{c.read}</h2>
               <p className="mb-8 mt-4 max-w-xl text-lg text-white/80">{c.readLead}</p>
@@ -49,7 +49,7 @@ export function ChordsLibraryPage({ locale }: { locale: Locale }) {
             {c.steps.map(([n, p, list]) => (
               <li key={n} data-rv className="grid gap-5 border-t border-ink/15 pt-8 lg:grid-cols-[1fr_2fr]">
                 <div className="flex gap-5"><span className="font-display text-4xl font-extrabold leading-none text-primary">{n}</span><p className="max-w-xs text-lg">{p}</p></div>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{list.map((s) => <MiniChord key={s} entry={g(s)} locale={locale} />)}</div>
+                <div className="grid grid-cols-3 gap-2 sm:gap-3">{list.map((s) => <MiniChord key={s} entry={g(s)} locale={locale} />)}</div>
               </li>
             ))}
           </ol>

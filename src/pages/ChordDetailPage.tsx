@@ -109,7 +109,7 @@ export function ChordDetailPage({ locale }: { locale: Locale }) {
 
         <section className="wrap pb-20">
           <h2 className="mb-6 text-3xl font-extrabold tracking-tight">{tr ? `${t.rel} ${SOLFEGE[entry.root]} (${entry.root})` : `${t.rel} ${entry.root}`}</h2>
-          <div className={`grid gap-3 ${piano ? "sm:grid-cols-2 lg:grid-cols-4" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"}`}>
+          <div className={`grid ${piano ? "gap-3 sm:grid-cols-2 lg:grid-cols-4" : "grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6"}`}>
             {relatedChordsInKey(entry, piano ? 4 : 6).map((c) => <MiniChord key={c.slug} entry={c} locale={locale} />)}
           </div>
         </section>
