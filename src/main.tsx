@@ -1,11 +1,12 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './i18n'
-import './index.css'
-import App from './App.tsx'
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import "@fontsource-variable/gabarito";
+import "@fontsource-variable/manrope";
+import "./index.css";
+import App from "./App.tsx";
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const root = document.getElementById("root")!;
+const app = <StrictMode><App /></StrictMode>;
+// Prerender edilmiş sayfada hazır HTML'i koru, geliştirmede sıfırdan kur
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

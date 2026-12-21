@@ -1,0 +1,13 @@
+Guitar and ukulele: University of Iowa Electronic Music Studios,
+Musical Instrument Samples (Raimundo 118 classical guitar), free to use
+without restrictions. https://theremin.music.uiowa.edu/MIS.html
+Single notes edited by Nicholaus Brosowsky (tonejs-instruments), CC BY 3.0.
+
+Piano: Salamander Grand Piano V2 (Yamaha C5) by Alexander Holm, CC BY 3.0.
+
+Bass: FluidR3 GM soundfont by Frank Wen, pre-rendered by
+Benjamin Gleitzman (midi-js-soundfonts), CC BY 3.0.
+
+CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
+Changes: a subset of notes is used; notes were trimmed, tuned, levelled,
+faded and renamed to their MIDI note number.

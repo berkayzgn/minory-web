@@ -26,7 +26,7 @@ export function renderHeadTags(meta: SeoMeta): string {
     `<link rel="canonical" href="${escapeAttr(meta.canonical)}" />`,
     ...meta.alternates.map(
       (alt) =>
-        `<link rel="alternate" hreflang="${escapeAttr(alt.hreflang)}" href="${escapeAttr(alt.href)}" />`,
+        `<link data-seo-managed rel="alternate" hreflang="${escapeAttr(alt.hreflang)}" href="${escapeAttr(alt.href)}" />`,
     ),
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="Minory" />`,
@@ -41,7 +41,7 @@ export function renderHeadTags(meta: SeoMeta): string {
     `<meta name="twitter:image" content="${escapeAttr(image)}" />`,
     ...meta.jsonLd.map(
       (data) =>
-        `<script type="application/ld+json">${escapeJsonLd(data)}</script>`,
+        `<script data-seo-managed type="application/ld+json">${escapeJsonLd(data)}</script>`,
     ),
   ];
 

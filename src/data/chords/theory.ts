@@ -109,7 +109,7 @@ export const CHORD_TYPES: ChordTypeMeta[] = [
     labelEn: "minor",
     labelTr: "minör",
     intervals: [0, 3, 7],
-    degrees: ["1", "♭3", "5"],
+    degrees: ["1", "b3", "5"],
   },
   {
     id: "5",
@@ -127,7 +127,7 @@ export const CHORD_TYPES: ChordTypeMeta[] = [
     labelEn: "dominant 7th",
     labelTr: "dominant 7'li",
     intervals: [0, 4, 7, 10],
-    degrees: ["1", "3", "5", "♭7"],
+    degrees: ["1", "3", "5", "b7"],
   },
   {
     id: "maj7",
@@ -145,7 +145,7 @@ export const CHORD_TYPES: ChordTypeMeta[] = [
     labelEn: "minor 7th",
     labelTr: "minör 7'li",
     intervals: [0, 3, 7, 10],
-    degrees: ["1", "♭3", "5", "♭7"],
+    degrees: ["1", "b3", "5", "b7"],
   },
   {
     id: "sus4",
@@ -181,16 +181,16 @@ export const CHORD_TYPES: ChordTypeMeta[] = [
     labelEn: "dominant 7th suspended 4th",
     labelTr: "7sus4",
     intervals: [0, 5, 7, 10],
-    degrees: ["1", "4", "5", "♭7"],
+    degrees: ["1", "4", "5", "b7"],
   },
   {
     id: "7#9",
     slug: "7-sharp-9",
-    suffix: "7♯9",
+    suffix: "7#9",
     labelEn: "dominant 7th sharp 9",
-    labelTr: "7♯9 (Hendrix akoru)",
+    labelTr: "7#9 (Hendrix akoru)",
     intervals: [0, 4, 7, 10, 15],
-    degrees: ["1", "3", "5", "♭7", "♯9"],
+    degrees: ["1", "3", "5", "b7", "#9"],
   },
   {
     id: "9",
@@ -199,7 +199,7 @@ export const CHORD_TYPES: ChordTypeMeta[] = [
     labelEn: "dominant 9th",
     labelTr: "dominant 9'lu",
     intervals: [0, 4, 7, 10, 14],
-    degrees: ["1", "3", "5", "♭7", "9"],
+    degrees: ["1", "3", "5", "b7", "9"],
   },
   {
     id: "dim",
@@ -208,7 +208,7 @@ export const CHORD_TYPES: ChordTypeMeta[] = [
     labelEn: "diminished",
     labelTr: "eksilmiş (dim)",
     intervals: [0, 3, 6],
-    degrees: ["1", "♭3", "♭5"],
+    degrees: ["1", "b3", "b5"],
   },
   {
     id: "dim7",
@@ -217,16 +217,16 @@ export const CHORD_TYPES: ChordTypeMeta[] = [
     labelEn: "diminished 7th",
     labelTr: "eksilmiş 7'li",
     intervals: [0, 3, 6, 9],
-    degrees: ["1", "♭3", "♭5", "♭♭7"],
+    degrees: ["1", "b3", "b5", "bb7"],
   },
   {
     id: "7b5",
     slug: "7b5",
-    suffix: "7♭5",
+    suffix: "7b5",
     labelEn: "dominant 7th flat 5",
-    labelTr: "7♭5",
+    labelTr: "7b5",
     intervals: [0, 4, 6, 10],
-    degrees: ["1", "3", "♭5", "♭7"],
+    degrees: ["1", "3", "b5", "b7"],
   },
   {
     id: "madd9",
@@ -235,7 +235,7 @@ export const CHORD_TYPES: ChordTypeMeta[] = [
     labelEn: "minor added 9th",
     labelTr: "minör add9",
     intervals: [0, 3, 7, 14],
-    degrees: ["1", "♭3", "5", "9"],
+    degrees: ["1", "b3", "5", "9"],
   },
 ];
 

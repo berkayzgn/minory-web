@@ -96,8 +96,8 @@ const TYPE_DESCRIPTION: Record<string, Record<Locale, string>> = {
     tr: "7sus4 akoru, askıda dörtlüyü minör yedili ile birleştirir. Dominant çekimi korurken çözülmeyi geciktirdiği için V–I hareketinden önceki hazırlık akoru olarak sevilir.",
   },
   "7#9": {
-    en: "Often called the Hendrix chord, the 7♯9 stacks a sharpened ninth over a dominant seventh. Major and minor thirds sound at once, producing the gritty clash that defines psychedelic rock and funk.",
-    tr: "Sıkça Hendrix akoru diye anılan 7♯9, dominant yedilinin üzerine artık dokuzlu yığar. Majör ve minör üçlü aynı anda duyulur; psychedelic rock ve funk'ı tanımlayan o sert sürtüşme buradan gelir.",
+    en: "Often called the Hendrix chord, the 7#9 stacks a sharpened ninth over a dominant seventh. Major and minor thirds sound at once, producing the gritty clash that defines psychedelic rock and funk.",
+    tr: "Sıkça Hendrix akoru diye anılan 7#9, dominant yedilinin üzerine artık dokuzlu yığar. Majör ve minör üçlü aynı anda duyulur; psychedelic rock ve funk'ı tanımlayan o sert sürtüşme buradan gelir.",
   },
   "9": {
     en: "Dominant ninth chords extend the dominant seventh with a ninth on top. They keep the pull of a seventh chord but sound fuller and more coloured, which is why funk and soul rhythm parts lean on them.",
@@ -112,8 +112,8 @@ const TYPE_DESCRIPTION: Record<string, Record<Locale, string>> = {
     tr: "Eksilmiş yedili akorlar oktavı dört eşit minör üçlüye böler. Her çevrimi aynı duyulduğu için tek bir şekil klavyede kaydırılarak birçok farklı tona giriş yapabilir.",
   },
   "7b5": {
-    en: "The 7♭5 chord lowers the fifth of a dominant seventh, thinning out the chord and sharpening its tension. It shows up in jazz and in altered dominant sounds heading towards a resolution.",
-    tr: "7♭5 akoru dominant yedilinin beşlisini pesleştirir; akoru inceltir ve gerilimini keskinleştirir. Cazda ve çözülmeye giden alterasyonlu dominant renklerinde karşımıza çıkar.",
+    en: "The 7b5 chord lowers the fifth of a dominant seventh, thinning out the chord and sharpening its tension. It shows up in jazz and in altered dominant sounds heading towards a resolution.",
+    tr: "7b5 akoru dominant yedilinin beşlisini pesleştirir; akoru inceltir ve gerilimini keskinleştirir. Cazda ve çözülmeye giden alterasyonlu dominant renklerinde karşımıza çıkar.",
   },
   madd9: {
     en: "Minor add9 chords add the ninth to a plain minor triad without a seventh. The added tone brightens the minor colour just enough to keep it open and cinematic rather than sad.",
@@ -202,8 +202,8 @@ export function describeVoicing(
       const finger = f.finger ? FINGER_NAMES[f.finger]?.[locale] : undefined;
       lines.push(
         locale === "tr"
-          ? `${name}: ${fret}. perde${finger ? ` — ${finger}` : ""}`
-          : `${name}: fret ${fret}${finger ? ` — ${finger}` : ""}`,
+          ? `${name}: ${fret}. perde${finger ? `, ${finger}` : ""}`
+          : `${name}: fret ${fret}${finger ? `, ${finger}` : ""}`,
       );
     }
   }
@@ -306,7 +306,7 @@ export function chordPageCopy(
   /* --- H1 --- */
   const h1 =
     locale === "tr"
-      ? `${entry.name} Akoru — ${inst.charAt(0).toUpperCase()}${inst.slice(1)}`
+      ? `${inst.charAt(0).toUpperCase()}${inst.slice(1)} ${entry.name} Akoru`
       : `${entry.name} Chord on ${inst.charAt(0).toUpperCase()}${inst.slice(1)}`;
 
   /* --- Giriş --- */

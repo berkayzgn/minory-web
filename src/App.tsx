@@ -1,90 +1,62 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { ScrollToTop } from "./components/ScrollToTop";
-import { CHORDS_ROOT } from "./constants/chordRoutes";
-import { ROUTES } from "./constants/routes";
-import {
-  PageAccentProvider,
-  usePageAccentContext,
-} from "./contexts/PageAccentContext";
+import { useEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { LANG_KEY } from "./components/Navbar";
+import { CHORDS_ROOT, LOCALES } from "./constants/chordRoutes";
+import { PATHS } from "./constants/routes";
+import type { FeatureKey } from "./content/features";
 import { ChordDetailPage } from "./pages/ChordDetailPage";
 import { ChordInstrumentPage } from "./pages/ChordInstrumentPage";
 import { ChordsLibraryPage } from "./pages/ChordsLibraryPage";
+import { FeaturePage } from "./pages/FeaturePage";
 import { HomePage } from "./pages/HomePage";
-import { MetronomePage } from "./pages/MetronomePage";
+import { NotFoundPage } from "./pages/NotFoundPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
-import { RecorderPage } from "./pages/RecorderPage";
-import { RepertoirePage } from "./pages/RepertoirePage";
-import { TunerPage } from "./pages/TunerPage";
 
-const ROUTE_LIST = [
-  { path: ROUTES.home, element: <HomePage /> },
-  { path: ROUTES.privacy, element: <PrivacyPage /> },
-  { path: ROUTES.tuner, element: <TunerPage /> },
-  { path: ROUTES.metronome, element: <MetronomePage /> },
-  { path: ROUTES.repertoire, element: <RepertoirePage /> },
-  { path: ROUTES.recorder, element: <RecorderPage /> },
-] as const;
+const FEATURE_IDS: FeatureKey[] = ["tuner", "metronome", "repertoire", "recorder"];
 
-/**
- * Akor bölümü iki dilde ayrı adres ağacına sahip:
- *   EN  /chords/guitar/a-minor
- *   TR  /tr/akorlar/gitar/a-minor
- * Adresler hreflang ile eşleştiği için dil, i18next yerine rotadan gelir.
- */
-const CHORD_ROUTES = (["en", "tr"] as const).flatMap((locale) => {
-  const root = CHORDS_ROOT[locale];
-  return [
-    { path: root, element: <ChordsLibraryPage locale={locale} /> },
-    {
-      path: `${root}/:instrument`,
-      element: <ChordInstrumentPage locale={locale} />,
-    },
-    {
-      path: `${root}/:instrument/:chord`,
-      element: <ChordDetailPage locale={locale} />,
-    },
-  ];
-});
+/** Dilin kaynağı her zaman adrestir: / → en, /tr → tr */
+const ROUTES = LOCALES.flatMap((l) => [
+  { path: PATHS.home[l], element: <HomePage locale={l} /> },
+  { path: PATHS.privacy[l], element: <PrivacyPage locale={l} /> },
+  ...FEATURE_IDS.map((id) => ({ path: PATHS[id][l], element: <FeaturePage key={`${id}-${l}`} id={id} locale={l} /> })),
+  { path: CHORDS_ROOT[l], element: <ChordsLibraryPage locale={l} /> },
+  { path: `${CHORDS_ROOT[l]}/:instrument`, element: <ChordInstrumentPage locale={l} /> },
+  { path: `${CHORDS_ROOT[l]}/:instrument/:chord`, element: <ChordDetailPage locale={l} /> },
+]);
 
-/** Router'ın içinde kalan ağaç — SSR ve tarayıcı aynı ağacı kullanır */
-function AppContent() {
-  const { color, isColored } = usePageAccentContext();
-
-  return (
-    <div
-      className="min-h-screen"
-      style={{
-        backgroundColor: isColored ? color : undefined,
-        transition: "background-color 600ms ease",
-      }}
-    >
-      <ScrollToTop />
-      <Routes>
-        {[...ROUTE_LIST, ...CHORD_ROUTES].map(({ path, element }) => (
-          <Route key={path} path={path} element={element} />
-        ))}
-      </Routes>
-    </div>
-  );
+/** Sayfa geçişlerinde en üste git; akor seçiminde (state.keepScroll) olduğun yerde kal */
+function ScrollManager() {
+  const { pathname, hash, state } = useLocation();
+  const keep = Boolean(state?.keepScroll);
+  useEffect(() => {
+    if (!hash && !keep) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash, keep]);
+  return null;
 }
 
-/**
- * Router'sız uygulama ağacı.
- * Tarayıcıda `BrowserRouter`, build sırasındaki prerender'da
- * `StaticRouter` ile sarmalanır.
- */
+/** Daha önce Türkçe'yi seçmiş ziyaretçi ana sayfaya gelirse /tr'ye alınır */
+function SavedLanguage() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (window.location.pathname === "/" && localStorage.getItem(LANG_KEY) === "tr") navigate("/tr", { replace: true });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return null;
+}
+
+/** Router'sız ağaç: tarayıcıda BrowserRouter, prerender'da StaticRouter sarar */
 export function AppTree() {
   return (
-    <PageAccentProvider>
-      <AppContent />
-    </PageAccentProvider>
+    <>
+      <ScrollManager />
+      <SavedLanguage />
+      <Routes>
+        {ROUTES.map(({ path, element }) => <Route key={path} path={path} element={element} />)}
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </>
   );
 }
 
 export default function App() {
-  return (
-    <BrowserRouter>
-      <AppTree />
-    </BrowserRouter>
-  );
+  return <BrowserRouter><AppTree /></BrowserRouter>;
 }

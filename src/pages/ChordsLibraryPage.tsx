@@ -1,163 +1,67 @@
-import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
-import { AppCta, ChordPill } from "../components/chords/ChordUI";
+import { ChordBox } from "../components/chords/ChordBox";
+import { ChordFinder } from "../components/chords/ChordFinder";
+import { MiniChord } from "../components/chords/MiniChord";
+import { Progressions } from "../components/chords/Progressions";
+import { DownloadCta } from "../components/DownloadCta";
+import { Faq } from "../components/Faq";
 import { PageLayout } from "../components/layout/PageLayout";
-import { PhoneHero } from "../components/PhoneHero";
 import { SEOHead } from "../components/SEOHead";
-import { Container } from "../components/ui/Container";
-import { explorerEntryPath } from "../constants/chordRoutes";
-import {
-  chordsForInstrument,
-  findChord,
-  INSTRUMENTS,
-  type ChordEntry,
-  type Locale,
-} from "../data/chords/catalog";
-import { useRouteLocale } from "../hooks/useRouteLocale";
+import { HUB } from "../content/hub";
+import { findChord, type Locale } from "../data/chords/catalog";
+import { voicingsFor } from "../data/chords/voicings";
 import { chordsHubSeo } from "../seo/chordSeo";
 
-/** Yeni başlayanların en çok aradığı akorlar — hub'dan derin sayfalara giriş */
-const POPULAR_GUITAR_SLUGS = [
-  "c-major",
-  "g-major",
-  "d-major",
-  "a-major",
-  "e-major",
-  "f-major",
-  "a-minor",
-  "e-minor",
-  "d-minor",
-  "b-minor",
-  "g-7",
-  "c-maj7",
-];
+const POPULAR = ["c-major", "g-major", "d-major", "a-minor", "e-minor", "f-major", "b-minor", "a-major", "e-major", "d-minor", "g-7", "c-maj7"];
 
-const T = {
-  en: {
-    browse: "Browse the library",
-    browseDesc: (total: number) =>
-      `${total} chords for guitar, ukulele and piano — with fingering diagrams, the notes in each chord and alternate positions.`,
-    popular: "Most searched chords",
-    open: "Open the chord library",
-  },
-  tr: {
-    browse: "Kütüphaneyi gez",
-    browseDesc: (total: number) =>
-      `Gitar, ukulele ve piyano için ${total} akor — basış diyagramları, akorun notaları ve alternatif pozisyonlarla birlikte.`,
-    popular: "En çok aranan akorlar",
-    open: "Akor kütüphanesini aç",
-  },
-} as const;
-
-export function ChordsLibraryPage({ locale = "en" }: { locale?: Locale }) {
-  const { t: tr } = useTranslation();
-  useRouteLocale(locale);
-
-  const t = T[locale];
-  const meta = chordsHubSeo(locale);
-
-  const totalChords = INSTRUMENTS.reduce(
-    (sum, i) => sum + chordsForInstrument(i.id).length,
-    0,
-  );
-
-  const popular = POPULAR_GUITAR_SLUGS.map((slug) =>
-    findChord("guitar", slug),
-  ).filter((e): e is ChordEntry => e !== null);
-
+export function ChordsLibraryPage({ locale }: { locale: Locale }) {
+  const c = HUB[locale];
+  const g = (s: string) => findChord("guitar", s)!;
   return (
-    <PageLayout>
-      <SEOHead meta={meta} />
-
-      {/* --- Mevcut tanıtım bölümü --- */}
-      <main id="main-content" className="relative flex-grow py-24 overflow-hidden pt-28 sm:pt-32">
-        <div className="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-[800px] h-[800px] bg-white/5 rounded-full blur-3xl -z-10" />
-        <div className="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-[600px] h-[600px] bg-black/5 rounded-full blur-3xl -z-10" />
-
-        <Container fullWidth>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            {/* Sol: telefon görseli */}
-            <div className="relative order-2 lg:order-1">
-              <div className="absolute inset-0 bg-white/10 rounded-full blur-2xl scale-90 translate-y-8 -z-10 opacity-60" />
-              <PhoneHero src="/chords.png" alt="Minory Chord Library" />
-            </div>
-
-            {/* Sağ: metin */}
-            <div className="order-1 lg:order-2 flex flex-col justify-center space-y-8">
-              <div>
-                <div className="inline-flex items-center space-x-2 bg-white/15 px-3 py-1 rounded-full mb-6 border border-white/20">
-                  <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                  <span className="text-xs font-bold text-white tracking-widest uppercase">{tr("pages.chords.studioTools")}</span>
-                </div>
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] mb-6">
-                  {tr("pages.chords.title1")}
-                  <br />
-                  <span className="text-white/95">{tr("pages.chords.title2")}</span>
-                </h1>
-                <p className="text-lg text-white/95 leading-relaxed max-w-lg">
-                  {tr("pages.chords.desc")}
-                </p>
-              </div>
-
-              <div className="space-y-6">
-                <div className="flex items-start space-x-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center border border-white/20">
-                    <span className="material-icons-round text-white text-2xl">library_music</span>
-                  </div>
-                  <div>
-                    <h2 className="text-lg font-bold text-white mb-1">{tr("pages.chords.voicings")}</h2>
-                    <p className="text-sm text-white/85">
-                      {tr("pages.chords.voicingsDesc")}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center border border-white/20">
-                    <span className="material-icons-round text-white text-2xl">offline_bolt</span>
-                  </div>
-                  <div>
-                    <h2 className="text-lg font-bold text-white mb-1">{tr("pages.chords.offline")}</h2>
-                    <p className="text-sm text-white/85">
-                      {tr("pages.chords.offlineDesc")}
-                    </p>
-                  </div>
-                </div>
-              </div>
+    <PageLayout locale={locale}>
+      <SEOHead meta={chordsHubSeo(locale)} />
+      <main id="main-content">
+        <section className="bg-teal pb-12 pt-24 lg:min-h-[100svh] lg:pb-8 lg:pt-[max(6.5rem,calc(50svh-17rem))]">
+          <div className="wrap">
+            <ChordFinder locale={locale} lead={c.lead}>
+              <h1 className="h-hero">{c.h1}</h1>
+              <p className="mb-3 mt-3 hidden max-w-xl text-lg leading-relaxed sm:block">{c.lead}</p>
+            </ChordFinder>
+          </div>
+        </section>
+        <section className="wrap py-16 lg:py-16">
+          <h2 className="h-sec mb-8">{c.popular}</h2>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">{POPULAR.map((s) => <MiniChord key={s} entry={g(s)} locale={locale} />)}</div>
+        </section>
+        <section className="bg-ink py-16 text-white lg:py-16">
+          <div className="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,23.75rem)_1fr] lg:gap-16">
+            <div data-rv className="rounded-[2rem] bg-white p-8"><ChordBox instrument="guitar" voicing={voicingsFor(g("b-minor"))[0]} title="Bm" /></div>
+            <div>
+              <h2 className="h-sec">{c.read}</h2>
+              <p className="mb-8 mt-4 max-w-xl text-lg text-white/80">{c.readLead}</p>
+              <dl className="divide-y divide-white/15 border-y border-white/15">{c.legend.map(([a, b]) => <div key={a} className="grid gap-1 py-4 sm:grid-cols-[13.125rem_1fr]"><dt className="font-display text-lg font-bold">{a}</dt><dd className="text-white/80">{b}</dd></div>)}</dl>
             </div>
           </div>
-
-          {/* --- Kütüphaneye doğrudan giriş --- */}
-          <section className="mt-20">
-            <h2 className="text-3xl font-extrabold text-white mb-2">{t.browse}</h2>
-            <p className="text-white/85 mb-8 max-w-2xl">{t.browseDesc(totalChords)}</p>
-
-            <Link
-              to={explorerEntryPath(locale)}
-              className="group inline-flex items-center gap-2 rounded-2xl bg-white px-7 py-4 text-lg font-extrabold text-neutral-900 hover:bg-white/90 transition-colors"
-            >
-              {t.open}
-              <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
-                →
-              </span>
-            </Link>
-          </section>
-
-          {/* --- Popüler akorlar --- */}
-          <section className="mt-14">
-            <h2 className="text-2xl font-extrabold text-white mb-5">{t.popular}</h2>
-            <ul className="flex flex-wrap gap-2">
-              {popular.map((entry) => (
-                <li key={entry.slug}>
-                  <ChordPill entry={entry} locale={locale} />
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <div className="mt-14">
-            <AppCta locale={locale} />
+        </section>
+        <section className="wrap py-16 lg:py-16">
+          <h2 className="h-sec">{c.order}</h2>
+          <p className="mb-10 mt-4 max-w-2xl text-lg text-ink/80">{c.orderLead}</p>
+          <ol className="space-y-10">
+            {c.steps.map(([n, p, list]) => (
+              <li key={n} data-rv className="grid gap-5 border-t border-ink/15 pt-8 lg:grid-cols-[1fr_2fr]">
+                <div className="flex gap-5"><span className="font-display text-4xl font-extrabold leading-none text-primary">{n}</span><p className="max-w-xs text-lg">{p}</p></div>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{list.map((s) => <MiniChord key={s} entry={g(s)} locale={locale} />)}</div>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section className="bg-[#EFEAFB] py-16 lg:py-16">
+          <div className="wrap">
+            <h2 className="h-sec mb-8">{locale === "tr" ? "Dört akorla şarkı kur" : "Build a song from four chords"}</h2>
+            <Progressions entry={g("g-major")} locale={locale} />
           </div>
-        </Container>
+        </section>
+        <Faq title={c.faqTitle} items={c.faq} />
+        <DownloadCta locale={locale} title={c.ctaT} text={c.ctaP} />
       </main>
     </PageLayout>
   );

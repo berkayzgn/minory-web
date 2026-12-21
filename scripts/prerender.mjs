@@ -1,5 +1,5 @@
 /**
- * Build sonrası akor sayfalarını statik HTML'e çevirir ve sitemap üretir.
+ * Build sonrası tüm sayfaları statik HTML'e çevirir ve sitemap üretir.
  *
  * Çalışma sırası (package.json → "build"):
  *   1. vite build            → dist/            (istemci paketi + index.html)
@@ -21,16 +21,6 @@ const serverEntry = join(root, "dist-ssr", "entry-server.js");
 
 const SITE_URL = "https://minory.studio";
 
-/** Prerender edilmeyen ama sitemap'te yer alması gereken sayfalar */
-const STATIC_PAGES = [
-  { path: "/", priority: 1.0 },
-  { path: "/tuner", priority: 0.8 },
-  { path: "/metronome", priority: 0.8 },
-  { path: "/repertoire", priority: 0.8 },
-  { path: "/recorder", priority: 0.8 },
-  { path: "/privacy", priority: 0.3 },
-];
-
 const escapeXml = (value) =>
   value
     .replace(/&/g, "&amp;")
@@ -40,12 +30,6 @@ const escapeXml = (value) =>
 
 function buildSitemap(pages) {
   const entries = [];
-
-  for (const page of STATIC_PAGES) {
-    entries.push(
-      `  <url>\n    <loc>${SITE_URL}${page.path}</loc>\n    <priority>${page.priority}</priority>\n  </url>`,
-    );
-  }
 
   for (const page of pages) {
     // hreflang eşlemesini sitemap'e de koy — Google'ın önerdiği yol
@@ -94,11 +78,11 @@ async function main() {
 
   let written = 0;
   for (const page of pages) {
-    const appHtml = await render(page.url, page.locale);
+    const appHtml = render(page.url);
 
     const html = `${beforeSeo}${headFor(page.meta)}\n${afterSeo}`
       .replace('<html lang="en">', `<html lang="${page.locale}">`)
-      .replace("<!--app-html-->", appHtml);
+      .replace("<!--app-html-->", () => appHtml);
 
     const outFile = join(distDir, page.url.replace(/^\//, ""), "index.html");
     await mkdir(dirname(outFile), { recursive: true });
@@ -108,10 +92,14 @@ async function main() {
     if (written % 100 === 0) console.log(`  … ${written}/${pages.length}`);
   }
 
+  // Vercel eşleşmeyen adreslerde bunu gerçek 404 durum koduyla sunar
+  const notFound = `${beforeSeo}  <title>404 | Minory</title>\n  <meta name="robots" content="noindex" />\n${afterSeo}`;
+  await writeFile(join(distDir, "404.html"), notFound, "utf8");
+
   await writeFile(join(distDir, "sitemap.xml"), buildSitemap(pages), "utf8");
 
   console.log(
-    `Prerender tamam: ${written} HTML sayfası + sitemap.xml (${STATIC_PAGES.length + pages.length} URL).`,
+    `Prerender tamam: ${written} HTML sayfası + sitemap.xml (${pages.length} URL).`,
   );
 }
 

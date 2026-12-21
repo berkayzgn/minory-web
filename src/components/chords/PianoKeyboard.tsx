@@ -24,7 +24,7 @@ const BLACK_KEY_HEIGHT = 130;
 /** 3 oktav — uygulamadaki klavye aralığıyla aynı (C0 → B2) */
 const WHITE_KEY_COUNT = 21;
 
-const displayNote = (note: string) => note.replace(/#/g, "♯");
+const displayNote = (note: string) => note.replace(/#/g, "#");
 
 /**
  * Piyano akor diyagramı — uygulamadaki
