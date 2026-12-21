@@ -10,7 +10,8 @@
       ],
       "destination": "https://minory.studio/$1",
       "permanent": true
-    }
+    },
+    { "source": "/tr/akort-aleti", "destination": "/tr/tuner", "permanent": true }
   ],
   "trailingSlash": false,
   "headers": [

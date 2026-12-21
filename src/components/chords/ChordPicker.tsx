@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import type { ChordEntry, Locale } from "../../data/chords/catalog";
 import { NOTE_SEQUENCE, SOLFEGE } from "../../data/chords/theory";
 import { typeLabel } from "../../seo/chordCopy";
+import { Icon } from "../ui/Icon";
 
 /** `to` verilirse bağlantı (akor sayfası), yoksa düğme (sayfa içi bulucu) */
 export interface Pick { to?: string; onPick?: () => void }
@@ -61,7 +62,7 @@ const FAMILIES: { en: string; tr: string; ids: string[] }[] = [
 ];
 
 /** Mobilde ilk bakışta görünen tipler; kalanı düğmeyle açılır */
-const COMMON = ["major", "minor", "7", "m7", "maj7", "sus2", "sus4", "dim"];
+const COMMON = ["major", "minor", "7", "m7", "maj7", "sus2", "sus4"];
 
 /** Akor tipleri, gerçek adlarıyla (Am, Am7, Asus4). Mobilde sade tuşlar, masaüstünde ailelere göre satırlar */
 export function TypeList({ chords, current, pick, locale, label }: { chords: ChordEntry[]; current: string; pick: (c: ChordEntry) => Pick; locale: Locale; label: string }) {
@@ -83,7 +84,7 @@ export function TypeList({ chords, current, pick, locale, label }: { chords: Cho
           </div>
         </div>
       ))}
-      {extra && !open && <button type="button" onClick={() => setAll(true)} className="col-span-4 min-h-[2.75rem] text-left font-bold underline underline-offset-4 lg:hidden">{locale === "tr" ? `Tüm tipler (${chords.length})` : `All types (${chords.length})`}</button>}
+{extra && !open && <button type="button" onClick={() => setAll(true)} aria-expanded="false" className="flex min-h-[2.875rem] items-center justify-center gap-1 rounded-xl font-display text-[1.0625rem] font-bold tracking-tight active:bg-white/60 lg:hidden">{locale === "tr" ? "Diğer" : "More"}<Icon name="right" className="h-4 w-4 rotate-90" /></button>}
     </div>
   );
 }

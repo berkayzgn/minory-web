@@ -18,7 +18,7 @@ export function Footer({ locale }: { locale: Locale }) {
         <div>
           <p className="font-display text-4xl font-extrabold tracking-tight">Minory Studio</p>
           <p className="mb-6 mt-3 max-w-sm text-white/75">
-            {tr ? "Akort aleti, metronom, akor kütüphanesi, repertuvar ve ses kaydedici tek uygulamada." : "Tuner, metronome, chord library, repertoire and recorder in one app."}
+            {tr ? "Tuner, metronom, akor kütüphanesi, repertuvar ve ses kaydedici tek uygulamada." : "Tuner, metronome, chord library, repertoire and recorder in one app."}
           </p>
           <StoreBadges locale={locale} />
         </div>

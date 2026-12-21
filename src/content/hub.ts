@@ -42,6 +42,6 @@ export const HUB: Record<Locale, { h1: string; lead: string; popular: string; re
       { q: "Solaklar için şema var mı?", a: "Var. Büyük gitar ve ukulele şemalarının altındaki Solak kutusunu işaretle, şema aynalanır." },
     ],
     ctaT: "Akor kitabını yanında taşı",
-    ctaP: "Minory uygulaması tüm kütüphaneyi çevrimdışı açar. Akort aleti, metronom ve şarkı defteri de yanında.",
+    ctaP: "Minory uygulaması tüm kütüphaneyi çevrimdışı açar. Tuner, metronom ve şarkı defteri de yanında.",
   },
 };

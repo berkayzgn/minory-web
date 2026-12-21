@@ -114,7 +114,7 @@ export function ChordDetailPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <DownloadCta locale={locale} title={tr ? `${entry.name} akorunu telefonunda çalış` : `Practise ${entry.name} on your phone`} text={tr ? `${instrumentName(instrument, locale)} akorlarının tamamı çevrimdışı açılır. Akort aleti ve metronom da aynı uygulamada.` : `Every ${inst} chord opens offline, with a tuner and metronome in the same app.`} />
+        <DownloadCta locale={locale} title={tr ? `${entry.name} akorunu telefonunda çalış` : `Practise ${entry.name} on your phone`} text={tr ? `${instrumentName(instrument, locale)} akorlarının tamamı çevrimdışı açılır. Tuner ve metronom da aynı uygulamada.` : `Every ${inst} chord opens offline, with a tuner and metronome in the same app.`} />
       </main>
     </PageLayout>
   );

@@ -9,7 +9,7 @@ interface Props {
   locale: Locale;
   notes?: number[];
   sound?: SoundId;
-  /** Akort aletinde: şu an duyulan tel ve akordu tamamlanan teller */
+  /** Tuner'da: şu an duyulan tel ve akordu tamamlanan teller */
   target?: number | null;
   done?: number[];
   /** Üzerinden geçince de ses versin mi (akort sırasında mikrofonu karıştırır) */
