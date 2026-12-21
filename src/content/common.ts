@@ -3,7 +3,7 @@ import type { Locale } from "../data/chords/catalog";
 
 export const NAV: Record<Locale, Record<NavKey, string>> = {
   en: { chords: "Chords", tuner: "Tuner", metronome: "Metronome", repertoire: "Repertoire", recorder: "Recorder" },
-  tr: { chords: "Akorlar", tuner: "Akort", metronome: "Metronom", repertoire: "Repertuvar", recorder: "Kayıt" },
+  tr: { chords: "Akorlar", tuner: "Tuner", metronome: "Metronom", repertoire: "Repertuvar", recorder: "Kayıt" },
 };
 
 export const TONE: Record<NavKey | "home", string> = {

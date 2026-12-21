@@ -10,7 +10,7 @@ export type PageKey = (typeof PAGE_KEYS)[number];
 
 export const PATHS: Record<PageKey, Record<Locale, string>> = {
   home: { en: "/", tr: "/tr" },
-  tuner: { en: "/tuner", tr: "/tr/akort-aleti" },
+  tuner: { en: "/tuner", tr: "/tr/tuner" },
   metronome: { en: "/metronome", tr: "/tr/metronom" },
   repertoire: { en: "/repertoire", tr: "/tr/repertuvar" },
   recorder: { en: "/recorder", tr: "/tr/ses-kaydedici" },

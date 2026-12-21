@@ -39,7 +39,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <h2 className="h-sec">{c.finderT}</h2>
             <p className="mb-5 mt-3 max-w-2xl text-lg lg:mb-10 lg:mt-4">{c.finderP}</p>
             <ChordFinder locale={locale} />
-            <Link to={chordsHubPath(locale)} className="mt-8 inline-flex min-h-[2.75rem] items-center gap-2 text-lg font-bold underline underline-offset-4">{locale === "tr" ? "Akor kütüphanesinin tamamı" : "The whole chord library"}<Icon name="arrow" /></Link>
+            <Link to={chordsHubPath(locale)} className="btn mt-6 w-full bg-ink text-white hover:bg-deep sm:w-auto lg:mt-8">{locale === "tr" ? "Bütün akorlara bak" : "See every chord"}<Icon name="arrow" /></Link>
           </div>
         </section>
 
