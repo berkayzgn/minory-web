@@ -19,11 +19,13 @@ export function Navbar({ locale }: { locale: Locale }) {
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    // html'de overflow-x tanımlı olduğu için body'deki kilit sayfayı durdurmaz; kilit köke konur
+    const root = document.documentElement;
+    root.style.overflowY = open ? "hidden" : "";
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", esc);
     return () => {
-      document.body.style.overflow = "";
+      root.style.overflowY = "";
       window.removeEventListener("keydown", esc);
     };
   }, [open]);
@@ -59,7 +61,7 @@ export function Navbar({ locale }: { locale: Locale }) {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-0 overflow-y-auto bg-paper px-3 pb-3 pt-[5.25rem] sm:px-6 sm:pb-6 sm:pt-[5.75rem] lg:hidden">
+        <div id="mobile-menu" className="fixed inset-0 overflow-y-auto overscroll-contain bg-paper px-3 pb-3 pt-[5.25rem] sm:px-6 sm:pb-6 sm:pt-[5.75rem] lg:hidden">
           <div className="grid h-full min-h-[24rem] auto-rows-fr grid-cols-2 gap-2.5">
             {MENU.map((k) => {
               const on = k === "home" ? pathname === PATHS.home[locale] : active(k);

@@ -44,24 +44,18 @@ export function VoicingPlayer({ entry, locale, children }: { entry: ChordEntry; 
       </div>
     );
   }
-  // Mobilde şema solda, düğmeler sağda (seçim tuşlarıyla aynı ekrana sığar); masaüstünde alt alta
+  // Mobilde oklar şemanın iki yanında; masaüstünde altında
   return (
-    <div className={`${card} grid grid-cols-[8.75rem_1fr] items-center gap-x-4 lg:flex lg:flex-col lg:items-stretch`}>
-      <div className="lg:contents">
-        <div className="lg:order-2 lg:mx-auto lg:w-full lg:max-w-[14.5rem]">{diagram}</div>
-        <label className="flex min-h-[2.75rem] cursor-pointer items-center justify-center gap-2 font-semibold lg:order-5 lg:-mb-2 lg:mt-1.5">
-          <input type="checkbox" className="h-5 w-5 accent-primary" checked={lefty} onChange={(e) => setLefty(e.target.checked)} />{t.lefty}
-        </label>
-      </div>
-      <div className="lg:contents">
-        {children && <div className="mb-2 lg:order-1">{children}</div>}
-        <div className="grid gap-2 lg:order-4 lg:grid-cols-2">{buttons}</div>
-        <div className="mt-2 flex items-center justify-between lg:order-3 lg:mb-3 lg:mt-1">
-          <button type="button" className={nav} onClick={() => go(-1)} aria-label={t.prev} disabled={voicings.length < 2}><Icon name="left" /></button>
-          <p className="font-bold" role="status"><span className="sr-only lg:not-sr-only">{t.pos} </span>{i + 1} / {voicings.length}</p>
-          <button type="button" className={nav} onClick={() => go(1)} aria-label={t.next} disabled={voicings.length < 2}><Icon name="right" /></button>
-        </div>
-      </div>
+    <div className={`${card} grid grid-cols-[2.75rem_1fr_1fr_2.75rem] items-center gap-y-1`}>
+      {children && <div className="col-span-4">{children}</div>}
+      <button type="button" className={`${nav} lg:order-2`} onClick={() => go(-1)} aria-label={t.prev} disabled={voicings.length < 2}><Icon name="left" /></button>
+      <div className="col-span-2 mx-auto w-full max-w-[10.25rem] lg:order-1 lg:col-span-4 lg:max-w-[14.5rem]">{diagram}</div>
+      <button type="button" className={`${nav} lg:order-4`} onClick={() => go(1)} aria-label={t.next} disabled={voicings.length < 2}><Icon name="right" /></button>
+      <p className="col-span-2 font-bold lg:order-3 lg:text-center" role="status">{t.pos} {i + 1} / {voicings.length}</p>
+      <label className="col-span-2 flex min-h-[2.75rem] cursor-pointer items-center justify-end gap-2 font-semibold lg:order-6 lg:col-span-4 lg:-mb-2 lg:mt-1 lg:justify-center">
+        <input type="checkbox" className="h-5 w-5 accent-primary" checked={lefty} onChange={(e) => setLefty(e.target.checked)} />{t.lefty}
+      </label>
+      <div className="col-span-4 grid grid-cols-2 gap-2 lg:order-5 lg:mt-2">{buttons}</div>
     </div>
   );
 }

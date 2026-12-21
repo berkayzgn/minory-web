@@ -53,7 +53,7 @@ export function ChordInstrumentPage({ locale }: { locale: Locale }) {
         </section>
         <section className="wrap py-16 lg:py-16">
           <h2 className="h-sec mb-8">{t.start}</h2>
-          <div className={`grid gap-3 ${instrument.id === "piano" ? "sm:grid-cols-2 lg:grid-cols-4" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"}`}>
+          <div className={`grid ${instrument.id === "piano" ? "gap-3 sm:grid-cols-2 lg:grid-cols-4" : "grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6"}`}>
             {STARTERS[instrument.id].map((s) => { const c = findChord(instrument.id, s); return c && <MiniChord key={s} entry={c} locale={locale} />; })}
           </div>
         </section>

@@ -32,14 +32,14 @@ export function ChordFinder({ locale, fixed, lead, children }: { locale: Locale;
       </div>
       <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <VoicingPlayer entry={entry} locale={locale}>
-          <div className="whitespace-nowrap lg:flex lg:items-baseline lg:justify-between lg:gap-x-3">
-            <p className="font-display text-2xl font-extrabold leading-tight lg:text-3xl">{entry.name}</p>
-            <p className="text-sm font-bold text-ink/70 lg:text-base"><span className="sr-only">{t.notes}: </span>{entry.notes.join("  ")}</p>
+          <div className="flex items-baseline justify-between gap-x-3 whitespace-nowrap">
+            <p className="font-display text-3xl font-extrabold leading-tight">{entry.name}</p>
+            <p className="font-bold text-ink/70"><span className="sr-only">{t.notes}: </span>{entry.notes.join("  ")}</p>
           </div>
         </VoicingPlayer>
       </div>
       <div className="min-w-0">
-        <div className="mb-3"><RootKeys root={root} pick={(r) => ({ onPick: () => setRoot(r) })} locale={locale} label={t.root} /></div>
+        <div className="mb-2 mt-1 lg:mb-3 lg:mt-0"><RootKeys root={root} pick={(r) => ({ onPick: () => setRoot(r) })} locale={locale} label={t.root} /></div>
         <TypeList chords={chordsForInstrument(id).filter((c) => c.root === root)} current={cur.id} pick={(c) => ({ onPick: () => setType(c.type.id) })} locale={locale} label={t.type} />
         <p className="mt-3 hidden max-w-[34rem] text-sm leading-relaxed text-ink/85 lg:block">{typeDescription(cur.id, locale)}</p>
         {lead && <p className="mt-5 text-lg leading-relaxed sm:hidden">{lead}</p>}
