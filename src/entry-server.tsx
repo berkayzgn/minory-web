@@ -1,8 +1,8 @@
 /**
  * Prerender girişi.
  *
- * `scripts/prerender.mjs` build sonrası bu modülü yükleyip her akor
- * rotası için statik HTML üretir. Tarayıcı girişi `main.tsx` ile aynı
+ * `scripts/prerender.mjs` build sonrası bu modülü yükleyip her
+ * rota için statik HTML üretir. Tarayıcı girişi `main.tsx` ile aynı
  * ağacı render eder, sadece router `StaticRouter` olur.
  */
 
@@ -23,7 +23,9 @@ import {
   type Locale,
 } from "./data/chords/catalog";
 import { voicingsFor } from "./data/chords/voicings";
-import i18n from "./i18n";
+import { PATHS } from "./constants/routes";
+import type { FeatureKey } from "./content/features";
+import { featureSeo, homeSeo, privacySeo } from "./seo/pageSeo";
 import { chordDetailBundle, chordsHubSeo, instrumentSeo } from "./seo/chordSeo";
 import { renderHeadTags } from "./seo/renderHead";
 import type { SeoMeta } from "./seo/types";
@@ -37,11 +39,16 @@ export interface PrerenderPage {
   priority: number;
 }
 
-/** Statik HTML üretilecek tüm akor sayfaları */
+/** Statik HTML üretilecek tüm sayfalar; sitemap de bu listeden çıkar */
 export function collectPages(): PrerenderPage[] {
   const pages: PrerenderPage[] = [];
 
   for (const locale of LOCALES) {
+    pages.push({ url: PATHS.home[locale], locale, meta: homeSeo(locale), priority: 1 });
+    for (const id of ["tuner", "metronome", "repertoire", "recorder"] as FeatureKey[]) {
+      pages.push({ url: PATHS[id][locale], locale, meta: featureSeo(id, locale), priority: 0.9 });
+    }
+    pages.push({ url: PATHS.privacy[locale], locale, meta: privacySeo(locale), priority: 0.2 });
     pages.push({
       url: chordsHubPath(locale),
       locale,
@@ -79,10 +86,7 @@ export function headFor(meta: SeoMeta): string {
   return renderHeadTags(meta);
 }
 
-export async function render(url: string, locale: Locale): Promise<string> {
-  // useRouteLocale bir efekt olduğu için SSR'da çalışmaz; dili elle veriyoruz
-  await i18n.changeLanguage(locale);
-
+export function render(url: string): string {
   return renderToString(
     <StaticRouter location={url}>
       <AppTree />

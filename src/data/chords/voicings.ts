@@ -3,6 +3,8 @@
  * Diyagram bileşenleri ve SEO metni bu tek arayüzü kullanır.
  */
 
+import { findBarres } from "../../components/chords/diagramTheme";
+import { correctedFingering } from "./corrections";
 import type { ChordEntry, InstrumentId } from "./catalog";
 import { generateGuitarChord } from "./guitarChords";
 import { generatePianoChord } from "./pianoChords";
@@ -71,6 +73,15 @@ function fretOffsetFor(
   return chordFret - anchor.fret;
 }
 
+/** Veride işaretsiz bırakılmış ama barenin altından geçen teller de basılıdır */
+function fillBarre(fingering: ChordFinger[]): ChordFinger[] {
+  const barres = findBarres(fingering);
+  return fingering.map((f) => {
+    const b = f.type === "none" && barres.find((x) => f.string > x.minString && f.string < x.maxString);
+    return b ? { string: f.string, fret: b.fret, finger: b.finger, type: "played" } : f;
+  });
+}
+
 export function voicingsFor(entry: ChordEntry): Voicing[] {
   const { instrument, root, type } = entry;
 
@@ -86,7 +97,10 @@ export function voicingsFor(entry: ChordEntry): Voicing[] {
       ? generateGuitarChord(root, type.id)
       : generateUkuleleChord(root, type.id);
 
-  return generated.positions.map((p) => ({
+  return generated.positions.map((raw, i) => {
+    const merged = { ...raw, ...correctedFingering(instrument, entry.slug, i + 1) };
+    const p = { ...merged, fingering: fillBarre(merged.fingering) };
+    return {
     kind: "fret" as const,
     id: p.id,
     baseFret: p.baseFret,
@@ -95,7 +109,8 @@ export function voicingsFor(entry: ChordEntry): Voicing[] {
     isBarre: isBarrePosition(p.fingering),
     hasOpenStrings: p.fingering.some((f) => f.type === "open"),
     fretOffset: fretOffsetFor(p.fingering, p.chordFret),
-  }));
+    };
+  });
 }
 
 /** Telli enstrümanlarda tel sayısı — SEO metninde kullanılır */

@@ -31,6 +31,7 @@ import {
   typeLabel,
   type ChordPageCopy,
 } from "./chordCopy";
+import { HUB } from "../content/hub";
 import { clamp, type AlternateLink, type SeoMeta } from "./types";
 
 const SITE_NAME = "Minory";
@@ -48,7 +49,7 @@ function alternatesFor(pathFor: (locale: Locale) => string): AlternateLink[] {
   return links;
 }
 
-function breadcrumb(
+export function breadcrumb(
   items: { name: string; path: string }[],
 ): Record<string, unknown> {
   return {
@@ -63,7 +64,7 @@ function breadcrumb(
   };
 }
 
-function faqJsonLd(faq: { q: string; a: string }[]): Record<string, unknown> {
+export function faqJsonLd(faq: { q: string; a: string }[]): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -94,7 +95,7 @@ export function chordsHubSeo(locale: Locale): SeoMeta {
 
   const description =
     locale === "tr"
-      ? `${total} akorun diyagramı tek yerde: gitar, piyano ve ukulele için basış şekilleri, notalar ve alternatif pozisyonlar. Ücretsiz ve reklamsız tarayın.`
+      ? `${total} akorun diyagramı tek yerde: gitar, piyano ve ukulele için basış şekilleri, notalar ve alternatif pozisyonlar. Ücretsiz, üyeliksiz.`
       : `Diagrams for ${total} chords in one place: fingerings, notes and alternate positions for guitar, piano and ukulele. Browse free, no sign-up needed.`;
 
   return {
@@ -119,6 +120,7 @@ export function chordsHubSeo(locale: Locale): SeoMeta {
           url: absoluteUrl("/"),
         },
       },
+      faqJsonLd(HUB[locale].faq),
     ],
   };
 }

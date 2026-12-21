@@ -96,7 +96,7 @@ const CHORD_INTERVALS: Record<string, number[]> = {
   madd9: [0, 3, 7, 14], // root, m3, P5, M9 — m(add9)
   dim: [0, 3, 6], // diminished triad
   dim7: [0, 3, 6, 9], // fully diminished 7th
-  "7b5": [0, 4, 6, 10], // dominant 7, diminished 5 (same as 7♭5)
+  "7b5": [0, 4, 6, 10], // dominant 7, diminished 5 (same as 7b5)
   "7sus4": [0, 5, 7, 10], // root, P4, P5, m7
   "7#9": [0, 4, 7, 10, 15], // root, M3, P5, m7, #9
   "9": [0, 4, 7, 10, 14], // root, M3, P5, m7, M9

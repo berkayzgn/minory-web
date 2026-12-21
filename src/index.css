@@ -2,163 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --logo-center-bg: #f7f6f8;
-}
-.dark {
-  --logo-center-bg: #17141e;
-}
-
-/* Skip link: klavye ile görünür, ekran okuyucu için */
-.skip-link {
-  position: absolute;
-  top: -100%;
-  left: 0.5rem;
-  z-index: 100;
-  padding: 0.75rem 1rem;
-  background: #5e35b1;
-  color: white;
-  font-weight: 600;
-  border-radius: 0.5rem;
-  transition: top 0.2s;
-}
-.skip-link:focus {
-  top: 0.5rem;
-  outline: 2px solid white;
-  outline-offset: 2px;
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; overflow-x: clip; }
+  /* Masaüstünde bütün rem ölçüleri birlikte küçülür; mobil dokunma alanları aynı kalır */
+  @media (min-width: 1024px) { html { font-size: 90%; } }
+  body { @apply m-0 bg-paper font-sans text-ink antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 }
 
-
-html {
-  scroll-behavior: smooth;
-  overflow-x: clip;
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8; }
+  .h-hero { @apply font-extrabold tracking-[-0.035em]; font-size: clamp(2.05rem, 3.4vw, 3.1rem); line-height: 1.05; }
+  .h-sec { @apply font-extrabold tracking-[-0.03em]; font-size: clamp(1.7rem, 2.4vw, 2.15rem); line-height: 1.08; }
+  .btn { @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-full px-5 font-bold transition active:scale-[.97]; }
+  .chip { @apply inline-flex min-h-[2.75rem] min-w-[2.75rem] lg:min-h-[2.4rem] flex-none items-center justify-center rounded-xl px-3.5 text-sm font-bold transition-colors; }
+  .rail { @apply flex gap-2 overflow-x-auto py-1; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  overflow-x: clip;
-  transition: background-color 600ms ease;
-}
+.skip-link { position: fixed; top: -100px; left: 1rem; z-index: 100; padding: .75rem 1rem; background: #17171B; color: #fff; border-radius: .75rem; font-weight: 700; }
+.skip-link:focus { top: 1rem; }
 
-#root {
-  min-height: 100vh;
-}
+/* Telefon: tüm ölçüler kendi genişliğine bağlı */
+.phone { container-type: inline-size; position: relative; aspect-ratio: 406 / 860; }
+.phone-body { position: absolute; inset: 0; background: #0c0c0f; border-radius: 15.5cqw; padding: 2cqw; box-shadow: 0 40px 70px -20px rgba(10, 0, 40, .45); }
+.phone-screen { position: relative; width: 100%; height: 100%; border-radius: 13.6cqw; overflow: hidden; background: #F8F9FA; }
+.phone-screen > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phone-screen > .island { inset: 1.4% auto auto 34%; width: 32%; height: 4.1%; border-radius: 99px; background: #0c0c0f; }
 
-.text-gradient {
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-image: linear-gradient(135deg, #6C1FDE 0%, #4a12a8 100%);
-}
+/* Uygulama kartlarındaki iç içe halkalar */
+.ring { position: absolute; border-radius: 50%; background: #fff; opacity: .08; animation: ring 2s ease-in-out infinite; }
+@keyframes ring { 0%, 100% { transform: scale(1) } 30% { transform: scale(1.035) } }
+.spin { animation: spin 9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg) } }
+.bar { animation: bar .9s cubic-bezier(.2, .8, .2, 1) backwards; }
+@keyframes bar { from { transform: translateY(100%) } }
 
-@keyframes float-front {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
+/* Kaydırınca beliren bloklar; JS yoksa hep görünür */
+.rv { opacity: 0; transform: translateY(36px); }
+.rv-in { opacity: 1; transform: none; transition: opacity .7s, transform .8s cubic-bezier(.2, .8, .2, 1); }
 
-@keyframes float-back {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-.animate-float-front {
-  animation: float-front 6s ease-in-out infinite;
-}
-
-.animate-float-back {
-  animation: float-back 7s ease-in-out infinite;
-}
-
-@keyframes pulse-ring {
-  0% { transform: scale(0.8); opacity: 0.5; }
-  100% { transform: scale(1.3); opacity: 0; }
-}
-
-@keyframes beat {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-
-.animate-pulse-ring {
-  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-.animate-beat {
-  animation: beat 1s ease-in-out infinite;
-}
-
-@keyframes float {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0); }
-}
-
-.animate-float-slow {
-  animation: float 4s ease-in-out infinite;
-}
-
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 12s linear infinite;
-}
-
-/* Hero phone mockups - fluid scale via container query */
-.hero-phones-viewport {
-  container-type: inline-size;
-  width: 100%;
-  max-width: 440px;
-  aspect-ratio: 440 / 640;
-  margin-inline: auto;
-  /* overflow: hidden yok — telefon gölgelerinin kenarlardan kesilmemesi için.
-     Stage içeriği zaten 440x640 sınırları içinde, sadece box-shadow taşar. */
-  overflow: visible;
-  position: relative;
-  flex-shrink: 0;
-}
-
-.hero-phones-stage {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 440px;
-  height: 640px;
-  transform-origin: top center;
-  /* Fallback: viewport zaten max-width:440px, yani tam boyutta scale gerekmez */
-  transform: translateX(-50%);
-}
-
-/* 440px'in altında container genişliğine göre orantılı küçült.
-   calc(length / length) -> number olduğu için payda birimli olmalı. */
-@supports (transform: scale(calc(100cqw / 440px))) {
-  .hero-phones-stage {
-    transform: translateX(-50%) scale(calc(100cqw / 440px));
-  }
-}
-
-/* Hero phone mockups - stronger shadow */
-.hero-phone-shadow {
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 12px 24px -8px rgba(0, 0, 0, 0.4);
-}
-
-/* Feature grid cards - no hover/focus lift */
-.feature-card {
-  /* no hover transform or shadow */
-}
-
-.image-fade-bottom {
-  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ring, .spin, .bar { animation: none; }
+  .rv { opacity: 1; transform: none; }
 }
