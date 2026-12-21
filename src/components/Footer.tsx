@@ -3,7 +3,6 @@ import { chordPath, chordsHubPath, instrumentPath } from "../constants/chordRout
 import { NAV_KEYS, navPath, PATHS } from "../constants/routes";
 import { NAV } from "../content/common";
 import { findChord, INSTRUMENTS, instrumentName, type Locale } from "../data/chords/catalog";
-import { StoreBadges } from "./StoreBadges";
 
 const TOP = ["c-major", "g-major", "d-major", "a-minor", "e-minor", "f-major", "b-minor", "g-7"];
 
@@ -14,13 +13,12 @@ export function Footer({ locale }: { locale: Locale }) {
   const head = "mb-3 font-display text-lg font-bold text-white";
   return (
     <footer className="relative overflow-hidden bg-ink text-white">
-      <div className="wrap relative grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr] lg:py-20">
-        <div>
+      <div className="wrap relative grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-[1.7fr_1fr_1fr_1fr] lg:gap-12 lg:py-16">
+        <div className="col-span-2 lg:col-span-1">
           <p className="font-display text-4xl font-extrabold tracking-tight">Minory Studio</p>
-          <p className="mb-6 mt-3 max-w-sm text-white/75">
+          <p className="mt-3 max-w-sm text-white/75">
             {tr ? "Tuner, metronom, akor kütüphanesi, repertuvar ve ses kaydedici tek uygulamada." : "Tuner, metronome, chord library, repertoire and recorder in one app."}
           </p>
-          <StoreBadges locale={locale} />
         </div>
         <div>
           <h2 className={head}>{tr ? "Araçlar" : "Tools"}</h2>
@@ -32,7 +30,7 @@ export function Footer({ locale }: { locale: Locale }) {
             {INSTRUMENTS.map((i) => <li key={i.id}><Link className={link} to={instrumentPath(i, locale)}>{instrumentName(i, locale)} {tr ? "akorları" : "chords"}</Link></li>)}
           </ul>
         </div>
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <h2 className={head}>{tr ? "Çok aranan akorlar" : "Popular chords"}</h2>
           <ul className="grid grid-cols-2 gap-x-4">
             {TOP.map((s) => {
