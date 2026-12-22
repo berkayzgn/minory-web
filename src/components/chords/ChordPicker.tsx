@@ -71,20 +71,20 @@ export function TypeList({ chords, current, pick, locale, label }: { chords: Cho
   const open = all || !COMMON.includes(current);
   const extra = chords.some((c) => !COMMON.includes(c.type.id));
   return (
-    <div role="group" aria-label={label} className="grid max-w-[34rem] grid-cols-4 gap-1 lg:block lg:divide-y lg:divide-ink/15">
+    <div role="group" aria-label={label} className="grid max-w-[34rem] grid-cols-4 gap-2 lg:block lg:max-w-none lg:space-y-2">
       {families.map((f) => (
-        <div key={f.name} className="contents lg:grid lg:grid-cols-[6.5rem_1fr] lg:items-baseline lg:gap-2 lg:py-1">
+        <div key={f.name} className="contents lg:grid lg:grid-cols-[6rem_1fr] lg:items-baseline lg:gap-2">
           <p className="hidden text-sm font-semibold text-ink/75 lg:block">{f.name}</p>
-          <div className="contents lg:-ml-2 lg:flex lg:flex-wrap">
+          <div className="contents lg:flex lg:flex-wrap lg:gap-1.5">
             {f.list.map((c) => {
               const on = c.type.id === current;
               const hidden = !open && !COMMON.includes(c.type.id) ? "max-lg:hidden" : "";
-              return <Choice key={c.slug} pick={pick(c)} on={on} label={`${c.name}, ${typeLabel(c.type, locale)}`} className={`grid min-h-[2.875rem] place-items-center whitespace-nowrap rounded-xl font-display text-[1.0625rem] font-bold tracking-tight transition-colors lg:block lg:min-h-[2.25rem] lg:rounded-lg lg:px-2 lg:text-base lg:leading-[2.25rem] lg:tracking-normal ${hidden} ${on ? "bg-ink text-white" : "active:bg-white/60 lg:hover:bg-white/60"}`}>{c.name}</Choice>;
+              return <Choice key={c.slug} pick={pick(c)} on={on} label={`${c.name}, ${typeLabel(c.type, locale)}`} className={`grid h-12 place-items-center whitespace-nowrap rounded-2xl font-display text-[1.0625rem] font-extrabold tracking-tight transition-colors lg:h-10 lg:min-w-[3.25rem] lg:rounded-xl lg:px-3 lg:text-base ${hidden} ${on ? "bg-ink text-white" : "bg-white text-ink active:bg-white/70 lg:hover:bg-white/70"}`}>{c.name}</Choice>;
             })}
           </div>
         </div>
       ))}
-{extra && !open && <button type="button" onClick={() => setAll(true)} aria-expanded="false" className="flex min-h-[2.875rem] items-center justify-center gap-1 rounded-xl font-display text-[1.0625rem] font-bold tracking-tight active:bg-white/60 lg:hidden">{locale === "tr" ? "Diğer" : "More"}<Icon name="right" className="h-4 w-4 rotate-90" /></button>}
+      {extra && !open && <button type="button" onClick={() => setAll(true)} aria-expanded="false" className="flex h-12 items-center justify-center gap-1 rounded-2xl bg-white font-display text-[1.0625rem] font-extrabold tracking-tight active:bg-white/70 lg:hidden">{locale === "tr" ? "Diğer" : "More"}<Icon name="right" className="h-4 w-4 rotate-90" /></button>}
     </div>
   );
 }
