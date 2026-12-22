@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChordEntry, Locale } from "../../data/chords/catalog";
 import { voicingsFor } from "../../data/chords/voicings";
-import { playVoicing } from "../../lib/chordAudio";
+import { playVoicing, warmVoicing } from "../../lib/chordAudio";
 import { progressionsFor } from "../../lib/progressions";
 import { Icon } from "../ui/Icon";
 import { MiniChord } from "./MiniChord";
@@ -33,7 +33,7 @@ export function Progressions({ entry, locale }: { entry: ChordEntry; locale: Loc
         {list.map((p, i) => (
           <button key={p.numerals} type="button" aria-pressed={p === cur} onClick={() => { stop(); setPick(i); }} className={`min-h-[2.75rem] whitespace-nowrap border-b-[3px] font-display text-base font-bold sm:text-lg ${p === cur ? "border-ink" : "border-transparent text-ink/65 hover:border-ink/40 hover:text-ink"}`}>{p.numerals}</button>
         ))}
-        <button type="button" onClick={() => (step >= 0 ? stop() : run(0))} className="btn bg-primary text-white hover:bg-deep sm:ml-auto">
+        <button type="button" onPointerEnter={() => cur.chords.forEach((c) => warmVoicing(entry.instrument, voicingsFor(c)[0]))} onClick={() => (step >= 0 ? stop() : run(0))} className="btn bg-primary text-white hover:bg-deep sm:ml-auto">
           <Icon name={step >= 0 ? "stop" : "play"} className="h-4 w-4" />{step >= 0 ? (tr ? "Durdur" : "Stop") : tr ? "Yürüyüşü dinle" : "Play progression"}
         </button>
       </div>
