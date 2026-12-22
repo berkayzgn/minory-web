@@ -32,8 +32,8 @@ export function HomePage({ locale }: { locale: Locale }) {
             <StoreBadges locale={locale} className="flex-none" />
           </div>
           {/* Mobilde tek telefon: uygulamanın ana ekranından başlayıp bütün araçları gezer */}
-          <div className="flex-1 lg:hidden">
-            <Phone video="tour" label={c.lead} className="mx-auto -mb-[40%] w-[min(66vw,17rem)]" />
+          <div className="flex flex-1 items-center pb-7 lg:hidden">
+            <Phone video="tour" label={c.lead} className="mx-auto w-[clamp(9.5rem,calc((100svh-22rem)*0.47),17rem)]" />
           </div>
           <ToolBars locale={locale} />
         </section>
