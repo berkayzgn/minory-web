@@ -11,7 +11,7 @@ const T = {
 };
 
 /** Büyük diyagram: pozisyonlar arasında gezinme, dinleme, solak görünümü */
-export function VoicingPlayer({ entry, locale, children }: { entry: ChordEntry; locale: Locale; children?: ReactNode }) {
+export function VoicingPlayer({ entry, locale, simple, children }: { entry: ChordEntry; locale: Locale; /** Mobilde pozisyon ve solak satırı gizlenir */ simple?: boolean; children?: ReactNode }) {
   const t = T[locale];
   const voicings = voicingsFor(entry);
   const key = `${entry.instrument}/${entry.slug}`;
@@ -51,8 +51,8 @@ export function VoicingPlayer({ entry, locale, children }: { entry: ChordEntry; 
       <button type="button" className={`${nav} lg:order-2`} onClick={() => go(-1)} aria-label={t.prev} disabled={voicings.length < 2}><Icon name="left" /></button>
       <div className="col-span-2 mx-auto w-full max-w-[10.25rem] lg:order-1 lg:col-span-4 lg:max-w-[14.5rem]">{diagram}</div>
       <button type="button" className={`${nav} lg:order-4`} onClick={() => go(1)} aria-label={t.next} disabled={voicings.length < 2}><Icon name="right" /></button>
-      <p className="col-span-2 font-bold lg:order-3 lg:text-center" role="status">{t.pos} {i + 1} / {voicings.length}</p>
-      <label className="col-span-2 flex min-h-[2.75rem] cursor-pointer items-center justify-end gap-2 font-semibold lg:order-6 lg:col-span-4 lg:-mb-2 lg:mt-1 lg:justify-center">
+      <p className={`col-span-2 font-bold lg:order-3 lg:text-center ${simple ? "max-lg:sr-only" : ""}`} role="status">{t.pos} {i + 1} / {voicings.length}</p>
+      <label className={`col-span-2 min-h-[2.75rem] cursor-pointer items-center justify-end gap-2 font-semibold lg:order-6 lg:col-span-4 lg:-mb-2 lg:mt-1 lg:justify-center ${simple ? "hidden lg:flex" : "flex"}`}>
         <input type="checkbox" className="h-5 w-5 accent-primary" checked={lefty} onChange={(e) => setLefty(e.target.checked)} />{t.lefty}
       </label>
       <div className="col-span-4 grid grid-cols-2 gap-2 lg:order-5 lg:mt-2">{buttons}</div>

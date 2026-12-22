@@ -30,7 +30,7 @@ export function Footer({ locale }: { locale: Locale }) {
             {INSTRUMENTS.map((i) => <li key={i.id}><Link className={link} to={instrumentPath(i, locale)}>{instrumentName(i, locale)} {tr ? "akorları" : "chords"}</Link></li>)}
           </ul>
         </div>
-        <div className="col-span-2 sm:col-span-1">
+        <div className="hidden sm:block">
           <h2 className={head}>{tr ? "Çok aranan akorlar" : "Popular chords"}</h2>
           <ul className="grid grid-cols-2 gap-x-4">
             {TOP.map((s) => {
