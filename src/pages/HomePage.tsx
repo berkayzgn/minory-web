@@ -11,7 +11,7 @@ import { Strings } from "../components/Strings";
 import { Icon } from "../components/ui/Icon";
 import { chordsHubPath } from "../constants/chordRoutes";
 import { navPath } from "../constants/routes";
-import { TONE } from "../content/common";
+import { NAV, TONE } from "../content/common";
 import { FEATURES } from "../content/features";
 import { HOME } from "../content/home";
 import type { Locale } from "../data/chords/catalog";
@@ -31,6 +31,10 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
             <StoreBadges locale={locale} className="flex-none" />
           </div>
+          {/* Mobilde tek telefon: araçlar zaten aşağıda birer birer anlatılıyor */}
+          <div className="flex-1 lg:hidden">
+            <Phone video="chords" label={NAV[locale].chords} className="mx-auto -mb-[40%] w-[min(66vw,17rem)]" />
+          </div>
           <ToolBars locale={locale} />
         </section>
 
@@ -38,22 +42,22 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="wrap">
             <h2 className="h-sec">{c.finderT}</h2>
             <p className="mb-5 mt-3 max-w-2xl text-lg lg:mb-10 lg:mt-4">{c.finderP}</p>
-            <ChordFinder locale={locale} />
+            <ChordFinder locale={locale} simple />
             <Link to={chordsHubPath(locale)} className="btn mt-6 w-full bg-ink text-white hover:bg-deep sm:w-auto lg:mt-8">{locale === "tr" ? "Bütün akorlara bak" : "See every chord"}<Icon name="arrow" /></Link>
           </div>
         </section>
 
-        <section className="bg-ink pb-16 pt-14 text-white lg:py-16">
+        <section className="hidden bg-ink py-16 text-white lg:block">
           <div className="wrap">
             <h2 className="h-sec">{c.stringsT}</h2>
-            <p className="mb-6 mt-3 max-w-xl text-lg text-white/80 lg:mb-10 lg:mt-4">{c.stringsP}</p>
+            <p className="mb-10 mt-4 max-w-xl text-lg text-white/80">{c.stringsP}</p>
             <Strings locale={locale} />
           </div>
         </section>
 
         {/* Paneller üst üste yapışır, her araç bir öncekinin üstüne kayar. Mobilde telefon
             alttan taşar; lvh, adres çubuğu gizlenince altta boşluk kalmasın diye */}
-        <div className="bg-ink">
+        <div className="bg-teal lg:bg-ink">
           {c.panels.map((p) => (
             <section key={p.key} className={`${TONE[p.key]} sticky top-0 h-[100lvh] min-h-[34rem] overflow-hidden rounded-t-[2rem] lg:h-[100svh] lg:rounded-t-[2.5rem] lg:min-h-[40rem] ${p.key === "recorder" ? "!bg-[#2A2A31]" : ""}`}>
               <div className="wrap relative flex h-full flex-col gap-7 pt-24 lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-10 lg:pt-20">
@@ -70,23 +74,23 @@ export function HomePage({ locale }: { locale: Locale }) {
           ))}
         </div>
 
-        <section className="relative bg-paper py-14 lg:py-16">
+        <section className="relative hidden bg-paper py-16 lg:block">
           <div className="wrap">
             <h2 className="h-sec mb-8" data-rv>{c.reelT}</h2>
             <div data-rv className="aspect-video overflow-hidden rounded-[1.5rem] bg-primary shadow-float sm:rounded-[2.5rem]"><LoopVideo name={`reel-${locale}`} label={c.reelAlt} className="h-full w-full object-cover" /></div>
           </div>
         </section>
 
-        <section className="relative bg-[#EFEAFB] py-14 lg:py-16">
+        <section className="relative hidden bg-[#EFEAFB] py-16 lg:block">
           <div className="wrap">
             <h2 className="h-sec" data-rv>{c.dayT}</h2>
             <p className="mb-10 mt-4 max-w-xl text-lg text-ink/80">{c.dayP}</p>
-            <ol className="flex flex-col gap-2 lg:h-[20.625rem] lg:flex-row">
+            <ol className="flex h-[20.625rem] gap-2">
               {c.day.map(([time, a, b, k]) => (
-                <li key={a} data-rv style={{ flexGrow: Math.max(4.6, parseInt(time)) }} className="lg:basis-0">
-                  <Link to={navPath(k, locale)} className={`${TONE[k]} flex h-full items-start gap-5 rounded-[1.75rem] p-5 transition hover:-translate-y-1 lg:flex-col lg:gap-0 lg:p-6`}>
+                <li key={a} data-rv style={{ flexGrow: Math.max(4.6, parseInt(time)) }} className="basis-0">
+                  <Link to={navPath(k, locale)} className={`${TONE[k]} flex h-full flex-col items-start rounded-[1.75rem] p-6 transition hover:-translate-y-1`}>
                     <span className="w-[5.25rem] flex-none whitespace-nowrap font-display text-3xl font-extrabold tracking-tight">{time}</span>
-                    <span className="lg:mt-auto"><span className="block font-display text-2xl font-bold leading-tight">{a}</span><span className="mt-1.5 block leading-snug">{b}</span></span>
+                    <span className="mt-auto"><span className="block font-display text-2xl font-bold leading-tight">{a}</span><span className="mt-1.5 block leading-snug">{b}</span></span>
                   </Link>
                 </li>
               ))}

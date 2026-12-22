@@ -10,8 +10,11 @@ const T = {
   tr: { inst: "Enstrüman", root: "Kök ses", type: "Akor tipi", notes: "Notalar" },
 };
 
+/** Ana sayfada mobilde tuş takımı yerine gösterilen, en çok çalınan akorlar */
+const POPULAR: [string, string][] = [["C", "major"], ["G", "major"], ["D", "major"], ["E", "major"], ["A", "minor"], ["E", "minor"], ["D", "minor"], ["F", "major"]];
+
 /** Sayfadan ayrılmadan akor bulma: enstrüman × kök ses × tip */
-export function ChordFinder({ locale, fixed, lead, children }: { locale: Locale; fixed?: InstrumentId; lead?: string; children?: ReactNode }) {
+export function ChordFinder({ locale, fixed, simple, lead, children }: { locale: Locale; fixed?: InstrumentId; simple?: boolean; lead?: string; children?: ReactNode }) {
   const t = T[locale];
   const [inst, setInst] = useState<InstrumentId>(fixed ?? "guitar");
   const [root, setRoot] = useState("A");
@@ -31,14 +34,24 @@ export function ChordFinder({ locale, fixed, lead, children }: { locale: Locale;
         {!fixed && <InstrumentSwitch label={t.inst} items={INSTRUMENTS.map((x) => ({ name: instrumentName(x, locale), on: x.id === id, pick: { onPick: () => setInst(x.id) } }))} />}
       </div>
       <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        <VoicingPlayer entry={entry} locale={locale}>
+        <VoicingPlayer entry={entry} locale={locale} simple={simple}>
           <div className="flex items-baseline justify-between gap-x-3 whitespace-nowrap">
             <p className="font-display text-3xl font-extrabold leading-tight">{entry.name}</p>
             <p className="font-bold text-ink/70"><span className="sr-only">{t.notes}: </span>{entry.notes.join("  ")}</p>
           </div>
         </VoicingPlayer>
       </div>
-      <div className="min-w-0">
+      {simple && (
+        <div role="group" aria-label={t.type} className="mt-1 grid grid-cols-4 gap-2 lg:hidden">
+          {POPULAR.map(([r, ty]) => {
+            const on = r === root && ty === cur.id;
+            return (
+              <button key={r + ty} type="button" aria-pressed={on} onClick={() => { setRoot(r); setType(ty); }} className={`h-12 rounded-2xl font-display text-lg font-extrabold ${on ? "bg-ink text-white" : "bg-white text-ink"}`}>{r}{ty === "minor" ? "m" : ""}</button>
+            );
+          })}
+        </div>
+      )}
+      <div className={`min-w-0 ${simple ? "hidden lg:block" : ""}`}>
         <div className="mb-2 mt-1 lg:mb-3 lg:mt-0"><RootKeys root={root} pick={(r) => ({ onPick: () => setRoot(r) })} locale={locale} label={t.root} /></div>
         <TypeList chords={chordsForInstrument(id).filter((c) => c.root === root)} current={cur.id} pick={(c) => ({ onPick: () => setType(c.type.id) })} locale={locale} label={t.type} />
         <p className="mt-3 hidden max-w-[34rem] text-sm leading-relaxed text-ink/85 lg:block">{typeDescription(cur.id, locale)}</p>
