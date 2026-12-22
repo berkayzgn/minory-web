@@ -3,7 +3,7 @@ import { chordPath } from "../../constants/chordRoutes";
 import { instrumentById, type ChordEntry, type Locale } from "../../data/chords/catalog";
 import { SOLFEGE } from "../../data/chords/theory";
 import { voicingsFor } from "../../data/chords/voicings";
-import { playVoicing } from "../../lib/chordAudio";
+import { playVoicing, warmVoicing } from "../../lib/chordAudio";
 import { typeLabel } from "../../seo/chordCopy";
 import { Icon } from "../ui/Icon";
 import { ChordBox } from "./ChordBox";
@@ -23,7 +23,7 @@ export function MiniChord({ entry, locale, active = false }: { entry: ChordEntry
         <span className={`mb-2 pr-9 text-sm font-semibold text-ink/70 ${piano ? "" : "max-sm:sr-only"}`}>{tr ? `${SOLFEGE[entry.root]} ${typeLabel(entry.type, locale)}` : `${entry.root} ${typeLabel(entry.type, locale)}`}</span>
         <span className="my-auto block"><ChordBox instrument={entry.instrument} voicing={v} compact title={tr ? `${entry.name} akoru şeması` : `${entry.name} chord diagram`} /></span>
       </Link>
-      <button type="button" onClick={() => playVoicing(entry.instrument, v)} aria-label={tr ? `${entry.name} akorunu dinle` : `Play ${entry.name}`} className={`absolute z-10 grid h-11 w-11 place-items-center rounded-full sm:right-2.5 sm:top-2.5 sm:bg-primary sm:text-white sm:hover:bg-deep ${piano ? "right-2.5 top-2.5 bg-primary text-white" : "right-0 top-0 text-primary"}`}>
+      <button type="button" onPointerEnter={() => warmVoicing(entry.instrument, v)} onClick={() => playVoicing(entry.instrument, v)} aria-label={tr ? `${entry.name} akorunu dinle` : `Play ${entry.name}`} className={`absolute z-10 grid h-11 w-11 place-items-center rounded-full sm:right-2.5 sm:top-2.5 sm:bg-primary sm:text-white sm:hover:bg-deep ${piano ? "right-2.5 top-2.5 bg-primary text-white" : "right-0 top-0 text-primary"}`}>
         <Icon name="play" className="h-4 w-4" />
       </button>
     </div>

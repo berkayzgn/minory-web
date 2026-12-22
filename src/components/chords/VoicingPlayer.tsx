@@ -1,7 +1,7 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { ChordEntry, Locale } from "../../data/chords/catalog";
 import { voicingsFor } from "../../data/chords/voicings";
-import { playVoicing } from "../../lib/chordAudio";
+import { playVoicing, warmVoicing } from "../../lib/chordAudio";
 import { Icon } from "../ui/Icon";
 import { ChordBox } from "./ChordBox";
 
@@ -19,6 +19,7 @@ export function VoicingPlayer({ entry, locale, simple, children }: { entry: Chor
   const [lefty, setLefty] = useState(false);
   const i = state.key === key ? state.i : 0;
   const v = voicings[i];
+  useEffect(() => { if (v) warmVoicing(entry.instrument, v); }, [entry.instrument, v]);
   if (!v) return null;
   const go = (d: number) => setState({ key, i: (i + d + voicings.length) % voicings.length });
   const nav = "grid h-11 w-11 place-items-center rounded-full bg-ink/[.07] hover:bg-ink/15";

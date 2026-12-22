@@ -11,7 +11,7 @@ import { Strings } from "../components/Strings";
 import { Icon } from "../components/ui/Icon";
 import { chordsHubPath } from "../constants/chordRoutes";
 import { navPath } from "../constants/routes";
-import { NAV, TONE } from "../content/common";
+import { TONE } from "../content/common";
 import { FEATURES } from "../content/features";
 import { HOME } from "../content/home";
 import type { Locale } from "../data/chords/catalog";
@@ -31,9 +31,9 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
             <StoreBadges locale={locale} className="flex-none" />
           </div>
-          {/* Mobilde tek telefon: araçlar zaten aşağıda birer birer anlatılıyor */}
+          {/* Mobilde tek telefon: uygulamanın ana ekranından başlayıp bütün araçları gezer */}
           <div className="flex-1 lg:hidden">
-            <Phone video="chords" label={NAV[locale].chords} className="mx-auto -mb-[40%] w-[min(66vw,17rem)]" />
+            <Phone video="tour" label={c.lead} className="mx-auto -mb-[40%] w-[min(66vw,17rem)]" />
           </div>
           <ToolBars locale={locale} />
         </section>

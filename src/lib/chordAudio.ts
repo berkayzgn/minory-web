@@ -1,7 +1,7 @@
 import type { InstrumentId } from "../data/chords/catalog";
 import { NOTE_SEQUENCE } from "../data/chords/theory";
 import type { Voicing } from "../data/chords/voicings";
-import { playNotes } from "./audio";
+import { playNotes, warmUp } from "./audio";
 
 /** Boş teller, veri indeksine göre. Ukulelede 0 = 1. tel (La), gitarda 0 = kalın Mi */
 const OPEN: Record<"guitar" | "ukulele", number[]> = {
@@ -36,3 +36,6 @@ export function playVoicing(instrument: InstrumentId, v: Voicing, opts: { slow?:
   const gain = opts.slow ? 0.9 : 1.6 / Math.sqrt(midis.length * 3);
   void playNotes(instrument, midis.map((midi, i) => ({ midi, at: i * step, gain })));
 }
+
+/** Basışın seslerini önceden hazırlar; düğmeye basınca beklemeden çalar */
+export const warmVoicing = (instrument: InstrumentId, v: Voicing) => warmUp(instrument, voicingMidis(instrument, v));

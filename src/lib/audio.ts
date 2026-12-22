@@ -6,7 +6,7 @@ let master: AudioNode | null = null;
 /** Yalnızca kullanıcı etkileşimi içinde çağrılmalı (tarayıcı kuralı) */
 export function audio(): AudioContext {
   if (!ctx) {
-    ctx = new AudioContext();
+    ctx = new AudioContext({ latencyHint: "interactive" });
     const comp = ctx.createDynamicsCompressor();
     // Yalnızca taşmayı önler; varsayılan ayar vuruşları ezip parlatıyordu
     comp.threshold.value = -10;
@@ -41,7 +41,7 @@ function nearest(id: SoundId, midi: number) {
   return Math.max(lo, Math.min(hi, lo + Math.round((midi + shift - lo) / 3) * 3));
 }
 
-function load(ac: AudioContext, id: SoundId, base: number): Promise<AudioBuffer> {
+function load(ac: BaseAudioContext, id: SoundId, base: number): Promise<AudioBuffer> {
   const url = `/sounds/${SOUND[id].dir}/${base}.mp3`;
   let p = samples.get(url);
   if (!p) {
@@ -53,6 +53,28 @@ function load(ac: AudioContext, id: SoundId, base: number): Promise<AudioBuffer>
     samples.set(url, p);
   }
   return p;
+}
+
+/** İlk dokunuşta ses motorunu açar; kullanıcı tele gelene kadar motor hazır olur */
+let armed = false;
+function unlockOnFirstTouch() {
+  if (armed) return;
+  armed = true;
+  const events = ["pointerdown", "pointerup", "keydown"] as const;
+  const open = () => {
+    void audio().resume().then(() => events.forEach((e) => window.removeEventListener(e, open, true))).catch(() => {});
+  };
+  events.forEach((e) => window.addEventListener(e, open, true));
+}
+
+/**
+ * Örnekleri dokunulmadan önce indirip çözer, böylece ilk nota beklemez.
+ * Çözme işi çevrimdışı bağlamda yapılır: tarayıcı bunun için dokunuş istemez.
+ */
+export function warmUp(id: SoundId, midis: number[]) {
+  unlockOnFirstTouch();
+  const off = new OfflineAudioContext(1, 1, 44100);
+  new Set(midis.map((m) => nearest(id, m))).forEach((base) => void load(off, id, base).catch(() => {}));
 }
 
 let ringing: { src: AudioBufferSourceNode; gain: GainNode }[] = [];
