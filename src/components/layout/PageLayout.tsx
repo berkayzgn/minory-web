@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import type { Locale } from "../../data/chords/catalog";
+import { AppBand } from "../AppBand";
 import { Footer } from "../Footer";
 import { Navbar } from "../Navbar";
 
@@ -28,6 +29,7 @@ export function PageLayout({ children, locale }: { children: ReactNode; locale: 
   return (
     <>
       <a href="#main-content" className="skip-link">{locale === "tr" ? "İçeriğe atla" : "Skip to content"}</a>
+      <AppBand locale={locale} />
       <Navbar locale={locale} />
       {children}
       <Footer locale={locale} />
