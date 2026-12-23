@@ -40,6 +40,11 @@
   <link rel="icon" type="image/png" href="/icon-192.png" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
 
+  <!-- Dil: tarayıcısı Türkçe olan, İngilizce'yi kendisi seçmemişse sayfanın Türkçesine gider.
+       İngilizce'yi seçen Türkçe kullanıcıda otomatik çeviri kapanır. -->
+  <script>
+    !function(h,l,s,a){if(h.lang!=="en"||!/^tr/i.test(navigator.language))return;try{s=localStorage.getItem("minory-lang")}catch(e){}if(s==="en"){h.translate=false;return}a=document.querySelector('link[hreflang^="tr"]');if(a)l.replace(new URL(a.href).pathname+l.search+l.hash)}(document.documentElement,location)
+  </script>
   <!-- İndirme bandı: cihazın mağazası ve kapatılmış hâli sayfa çizilmeden belli olsun (14 gün) -->
   <script>
     !function(d){d.os=/android/i.test(navigator.userAgent)?"android":"ios";try{if(Date.now()-localStorage.getItem("minory-band")<12096e5)d.band="off"}catch(e){}}(document.documentElement.dataset)

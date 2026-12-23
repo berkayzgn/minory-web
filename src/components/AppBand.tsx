@@ -28,7 +28,7 @@ export function AppBand({ locale }: { locale: Locale }) {
       </button>
       <img src="/icon-192.png" alt="" width={40} height={40} className="h-10 w-10 flex-none rounded-[0.6rem]" />
       <p className="mr-auto min-w-0 leading-tight">
-        <span className="block truncate text-[0.9375rem] font-extrabold">Minory Studio</span>
+        <span translate="no" className="block truncate text-[0.9375rem] font-extrabold">Minory Studio</span>
         <span className="block truncate text-xs text-white/75">{tr ? "Ücretsiz tuner ve akorlar" : "Free tuner and chords"}</span>
       </p>
       <a href={APP_STORE_URL[locale]} data-store="ios" className={button}>{get}</a>
