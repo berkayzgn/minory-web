@@ -1,0 +1,6 @@
+import {createRequire} from "module";const pp=createRequire(process.argv[2]+"/pp/x.js")("puppeteer-core");import fs from "fs";
+const b=await pp.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"});const p=await b.newPage();const out={};
+for(const d of ["guitar","ukulele","piano"])for(const f of fs.readdirSync("out/"+d)){const m=parseInt(f);out[d+"/"+m]=await p.evaluate(async(b64,m)=>{const R=44100,o=new OfflineAudioContext(1,1,R);const d=(await o.decodeAudioData(Uint8Array.from(atob(b64),c=>c.charCodeAt(0)).buffer)).getChannelData(0);
+ const f0=440*2**((m-69)/12),s=Math.round(.12*R),W=Math.round((m>76?.35:.7)*R);const P=c=>{const w=2*Math.PI*f0*2**(c/1200)/R;let t=0;for(const h of [1,2]){let a=0,b=0;for(let i=0;i<W;i++){const v=d[s+i]*(.5-.5*Math.cos(2*Math.PI*i/W));a+=v*Math.cos(w*h*i);b+=v*Math.sin(w*h*i)}t+=a*a+b*b}return t};
+ let best=0,bv=-1;for(let c=-90;c<=90;c+=6){const v=P(c);if(v>bv){bv=v;best=c}}for(let c=best-5,q=best;c<=q+5;c++){const v=P(c);if(v>bv){bv=v;best=c}}return best},fs.readFileSync(`out/${d}/${f}`).toString("base64"),m)}
+console.log(JSON.stringify(out));if(process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(out));process.exit(0)

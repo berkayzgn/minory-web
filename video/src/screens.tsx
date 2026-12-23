@@ -21,7 +21,8 @@ const I = ({ n, s = 24, c = INK, w = 2 }: { n: string; s?: number; c?: string; w
   <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round"><path d={P[n]} /></svg>
 );
 
-const Shell = ({ title, tab, children }: { title?: string; tab?: string; children: ReactNode }) => {
+const TR: Record<string, string> = { Metronome: "Metronom", Home: "Ana Sayfa", Repertoire: "Repertuvar", Chords: "Akorlar" };
+const Shell = ({ title, tab, tr, children }: { title?: string; tab?: string; tr?: boolean; children: ReactNode }) => {
   const f = useCurrentFrame();
   void f;
   return (
@@ -37,7 +38,7 @@ const Shell = ({ title, tab, children }: { title?: string; tab?: string; childre
         <div style={{ position: "absolute", left: 20, right: 20, bottom: 22, height: 62, borderRadius: 31, background: "#fff", boxShadow: "0 6px 24px rgba(0,0,0,.09)", display: "flex", padding: 4 }}>
           {[["tuner", "Tuner"], ["metronome", "Metronome"], ["home", "Home"], ["repertoire", "Repertoire"], ["chords", "Chords"]].map(([k, l]) => (
             <div key={k} style={{ flex: 1, borderRadius: 28, background: k === tab ? "#E8E8EA" : "none", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 3, fontSize: 10, fontWeight: 600 }}>
-              <I n={k} s={21} />{l}
+              <I n={k} s={21} />{(tr && TR[l]) || l}
             </div>
           ))}
         </div>
@@ -55,7 +56,8 @@ const STR = [
   { n: "B", s: "Si", hz: 246.94, a: "A#", b: "C", from: -30 },
   { n: "E", s: "Mi", hz: 329.63, a: "D#", b: "F", from: 24 },
 ];
-export const Tuner = () => {
+/** `tr`: mağaza görselleri için Türkçe yazılar */
+export const Tuner = ({ tr = false }: { tr?: boolean }) => {
   const f = useCurrentFrame();
   const k = Math.floor(f / 60) % 6, t = f % 60, s = STR[k];
   const settle = interpolate(t, [6, 34], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
@@ -66,9 +68,9 @@ export const Tuner = () => {
   const hz = s.hz * Math.pow(2, cents / 1200);
   const pop = ok ? 1 + 0.12 * Math.sin(Math.min(1, (t - 30) / 12) * Math.PI) * (t > 30 && t < 42 ? 1 : 0) : 1;
   return (
-    <Shell title="Tuner" tab="tuner">
+    <Shell title="Tuner" tab="tuner" tr={tr}>
       <div style={{ position: "absolute", top: 108, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
-        <span style={{ background: "#EEE6FC", border: "1px solid #D7C4F7", color: V, borderRadius: 20, padding: "6px 16px", fontSize: 13, fontWeight: 600 }}>Guitar · Standard</span>
+        <span style={{ background: "#EEE6FC", border: "1px solid #D7C4F7", color: V, borderRadius: 20, padding: "6px 16px", fontSize: 13, fontWeight: 600 }}>{tr ? "Gitar · Standart" : "Guitar · Standard"}</span>
       </div>
       <div style={{ position: "absolute", top: 236, width: "100%", textAlign: "center", fontSize: 30, fontWeight: 800, letterSpacing: 1, color: col }}>{ok ? "OK!" : cents < 0 ? "Too low" : "Too high"}</div>
       <div style={{ position: "absolute", top: 306, left: 24, right: 24, height: 160 }}>
