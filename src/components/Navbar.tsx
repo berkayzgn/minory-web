@@ -35,7 +35,7 @@ export function Navbar({ locale }: { locale: Locale }) {
       <nav aria-label={tr ? "Ana menü" : "Main"} className="relative top-3 z-10 sm:top-4 mx-auto flex h-[3.75rem] max-w-[73rem] items-center gap-1 rounded-full bg-white pl-2 pr-2 text-ink shadow-[0_10px_34px_rgba(23,23,27,.16)]">
         <Link to={PATHS.home[locale]} className="mr-auto flex items-center gap-2.5 rounded-full pr-3">
           <img src="/icon-192.png" alt="" width={44} height={44} className="h-11 w-11" />
-          <span className="whitespace-nowrap font-display text-lg font-extrabold tracking-tight">
+          <span translate="no" className="whitespace-nowrap font-display text-lg font-extrabold tracking-tight">
             Minory <span className="text-primary">Studio</span>
           </span>
         </Link>

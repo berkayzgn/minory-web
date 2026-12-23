@@ -15,7 +15,7 @@ export function Footer({ locale }: { locale: Locale }) {
     <footer className="relative overflow-hidden bg-ink text-white">
       <div className="wrap relative grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-[1.7fr_1fr_1fr_1fr] lg:gap-12 lg:py-16">
         <div className="col-span-2 lg:col-span-1">
-          <p className="font-display text-4xl font-extrabold tracking-tight">Minory Studio</p>
+          <p translate="no" className="font-display text-4xl font-extrabold tracking-tight">Minory Studio</p>
           <p className="mt-3 max-w-sm text-white/75">
             {tr ? "Tuner, metronom, akor kütüphanesi, repertuvar ve ses kaydedici tek uygulamada." : "Tuner, metronome, chord library, repertoire and recorder in one app."}
           </p>
