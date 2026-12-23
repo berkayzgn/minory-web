@@ -1,6 +1,6 @@
 import { absoluteUrl, LOCALES } from "../constants/chordRoutes";
 import { PATHS, type PageKey } from "../constants/routes";
-import { APP_STORE_URL } from "../constants/storeLinks";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../constants/storeLinks";
 import { FEATURES, type FeatureKey } from "../content/features";
 import { HOME } from "../content/home";
 import type { Locale } from "../data/chords/catalog";
@@ -27,7 +27,10 @@ export function homeSeo(locale: Locale): SeoMeta {
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      name: "Minory",
+      name: "Minory Studio",
+      alternateName: "Minory",
+      url: absoluteUrl(PATHS.home[locale]),
+      sameAs: [APP_STORE_URL[locale], GOOGLE_PLAY_URL[locale]],
       description: c.seo.description,
       applicationCategory: "MusicApplication",
       operatingSystem: "iOS, Android",

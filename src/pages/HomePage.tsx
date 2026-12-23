@@ -23,7 +23,7 @@ export function HomePage({ locale }: { locale: Locale }) {
     <PageLayout locale={locale}>
       <SEOHead meta={homeSeo(locale)} />
       <main id="main-content">
-        <section className="flex min-h-[100svh] flex-col overflow-hidden lg:h-[100svh] lg:min-h-[36rem]">
+        <section className="flex min-h-[calc(100svh-var(--band))] flex-col overflow-hidden lg:h-[100svh] lg:min-h-[36rem]">
           <div className="wrap flex flex-col gap-5 pb-7 pt-24 lg:flex-row lg:items-end lg:justify-between lg:pb-8 lg:pt-28">
             <div>
               <h1 className="h-hero">{c.h1}</h1>
@@ -33,7 +33,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
           {/* Mobilde tek telefon: uygulamanın ana ekranından başlayıp bütün araçları gezer */}
           <div className="flex flex-1 items-center pb-7 lg:hidden">
-            <Phone video="tour" label={c.lead} className="mx-auto w-[clamp(9.5rem,calc((100svh-22rem)*0.47),17rem)]" />
+            <Phone video="tour" label={c.lead} className="mx-auto w-[clamp(9.5rem,calc((100svh-22rem-var(--band))*0.47),17rem)]" />
           </div>
           <ToolBars locale={locale} />
         </section>

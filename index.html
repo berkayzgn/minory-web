@@ -40,8 +40,10 @@
   <link rel="icon" type="image/png" href="/icon-192.png" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
 
-  <!-- App Deep Linking -->
-  <meta name="apple-itunes-app" content="app-id=6758581928" />
+  <!-- İndirme bandı: cihazın mağazası ve kapatılmış hâli sayfa çizilmeden belli olsun (14 gün) -->
+  <script>
+    !function(d){d.os=/android/i.test(navigator.userAgent)?"android":"ios";try{if(Date.now()-localStorage.getItem("minory-band")<12096e5)d.band="off"}catch(e){}}(document.documentElement.dataset)
+  </script>
 
 </head>
   <body>
